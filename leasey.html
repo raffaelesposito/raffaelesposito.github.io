@@ -72,6 +72,7 @@
   .steps button{padding-right:6px}.steps button b{display:block;margin:0 0 2px}
   .why{min-height:0}.why .n,.why h2,.why p{grid-column:1/-1}.why .n{padding-bottom:6px}.why h2{margin-bottom:6px}
   .win{height:640px}
+  .win .kpis{grid-template-columns:1fr} /* only the first KPI is shown here: one column, no empty grey cell */
   .win main{padding:0 16px 16px}.win .main-header{height:52px;margin-bottom:12px}
   /* mobile trims: filters (off in the demo anyway), the Incassi chart, all KPIs but the first; Economia keeps the property cards; Tasse drops the average rate */
   .win .toolbar,.win .dashboard>.card.chart,.win .lower .card.chart,.win .kpis>.kpi:not(:first-child),.win .prop-nums,
@@ -194,6 +195,8 @@ document.addEventListener('click',e=>{
   if(a==='pay'){S.pay=true;S.note=null}
   if(a==='cancel'){S.pay=null;S.note=null}
   if(a==='confirm'){S.pay=null;S.paid=1;S.note='paid';S.lit=S.view==='rents'?'.card.summary':'.card.kpi:first-child'}
+  // Phones have no app sidebar to reach Economia: after a beat to see the change, the demo moves there itself.
+  if(a==='confirm'&&matchMedia('(max-width:820px)').matches){const v=S.view;setTimeout(()=>{if(S.paid&&!S.pay&&S.view===v){S.view='economy';S.note=null;render()}},reduced?400:900)}
   if(a)render();
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.pay){S.pay=null;S.note=null;render()}});
