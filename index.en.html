@@ -57,9 +57,10 @@ footer ul{grid-column:1/-1;display:flex;gap:24px;list-style:none;padding:0;margi
   tbody td{padding:0}
   td.n{grid-row:1/4;padding-top:6px}
   td.name,td.t,td.s{width:auto}
-  td.t{margin-top:10px;padding-right:0}td.s{margin-top:4px;color:var(--muted)}
+  td.t{margin-top:10px;padding-right:0}td.s{margin-top:4px;color:var(--muted);white-space:normal}
   .bar ul{gap:14px}
   @media (max-width:380px){.bar{font-size:13px}.bar ul{gap:10px}} /* 360px: name and all four links fit on one line */
+  @media (max-width:340px){.bar{font-size:12px}.bar ul{gap:8px}} /* 320px */
 }
 </style>
 </head>
