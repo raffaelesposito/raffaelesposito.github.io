@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contanomi — Raffaele Sposito</title>
+<script src="progetto.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Jersey+10&family=Silkscreen&family=Pixelify+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="progetto.css">
+<link rel="stylesheet" href="contanomi-ui.css">
+<style>
+/* v2: one sentence, a guided round of the real Contanomi (its own CSS and sprites, real ISTAT numbers), the decision above. */
+.hero{padding-bottom:40px}
+.hero .meta{grid-column:1/-1;margin-top:28px;font-size:14px;color:var(--muted)}
+.hero .go{margin-top:12px}
+
+/* step bar */
+.steps{grid-column:1/-1;scroll-margin-top:72px;display:flex;gap:4px;list-style:none;padding:0;font-size:13px}
+.steps li{flex:1;display:flex}
+.steps button{flex:1;font:inherit;color:var(--muted);background:none;border:0;border-bottom:1px solid var(--line);padding:6px 14px 8px 0;cursor:pointer;text-align:left;transition:color .15s,border-color .15s}
+.steps button b{font:400 12px var(--mono);margin-right:8px}
+.steps button:hover{color:var(--soft)}
+.steps button[aria-current=step]{color:var(--ink);border-color:var(--ink)}
+.steps button:disabled{cursor:default}
+
+/* the decision for the current step, in the home's row grammar */
+.why{grid-column:1/-1;padding:22px 0 24px;min-height:112px;transition:opacity .2s}
+.why.swap{opacity:0}
+.why .n{grid-column:1/2;font:400 13px var(--mono);color:var(--muted);padding-top:4px}
+.why h2{grid-column:2/6;font:500 19px/1.35 var(--sans);letter-spacing:-.01em}
+.why p{grid-column:7/13;color:var(--soft);max-width:38em}
+
+/* the phone: Contanomi's own CSS lives in contanomi-ui.css, scoped to .cn */
+.cn{grid-column:2/7;justify-self:start;position:relative;width:390px;height:780px;border-radius:44px;overflow:hidden;box-shadow:0 0 0 1px #2a2d31,0 0 0 10px #121416,0 0 0 11px #2a2d31,0 24px 48px rgba(0,0,0,.45);margin:11px 0;isolation:isolate}
+.cn .bg32{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.cn .screen{min-height:0;height:100%;overflow-y:auto;scrollbar-width:none;padding-top:28px}
+.cn .screen::-webkit-scrollbar{display:none}
+.cn .still>*{animation:none!important}
+.cn .ideas{display:flex;flex-direction:column;gap:6px}
+.cn .ideas .cn-seg button{font-size:16px}
+.cn .field input[readonly]{cursor:default}
+
+.side{grid-column:7/13;align-self:start;display:flex;flex-direction:column;gap:16px;padding-top:11px;font-size:14px;color:var(--soft)}
+.side .hint{transition:opacity .3s;min-height:44px}
+.side .hint.gone{opacity:0}
+.side button{align-self:start;font:inherit;color:var(--muted);background:none;border:0;padding:0;cursor:pointer}
+.side button:hover{color:var(--soft)}
+.side .src{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+
+.agents{border-top:1px solid var(--line);margin-top:64px;padding:22px 0}
+.agents .n{grid-column:1/2;font:400 13px var(--mono);color:var(--muted);padding-top:4px}
+.agents h2{grid-column:2/6;font:500 19px/1.35 var(--sans);letter-spacing:-.01em}
+.agents p{grid-column:7/13;color:var(--soft);max-width:38em}
+.nums{grid-column:2/-1;margin:40px 0 8px}
+
+@media (max-width:1080px){.cn{grid-column:1/7}.side{grid-column:7/13}}
+@media (max-width:940px){
+  .steps button{padding-right:6px}.steps button b{display:block;margin:0 0 2px}
+  .why{min-height:0}.why .n,.why h2,.why p{grid-column:1/-1}.why .n{padding-bottom:6px}.why h2{margin-bottom:6px}
+  .cn{grid-column:1/-1;justify-self:stretch;width:auto;max-width:420px;height:720px;border-radius:28px;margin:6px 0;box-shadow:0 0 0 1px #2a2d31,0 16px 32px rgba(0,0,0,.45)}
+  .cn .round-scene{height:104px}.cn .round-scene>svg:first-child{height:84px;width:auto}.cn .round-scene .tile{top:0;transform:scale(.85);transform-origin:top right}
+  .cn .screen.lobby{padding-top:18px;gap:12px}
+  @media (max-width:400px){.cn .screen.lobby{padding-top:10px;gap:10px}}
+  .side{grid-column:1/-1;padding-top:12px;gap:10px}.side .hint{min-height:0}
+  .nums{grid-column:1/-1}.agents h2,.agents p{grid-column:1/-1}.agents .n{grid-column:1/-1;padding-bottom:6px}.agents h2{margin-bottom:6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="bar"><a class="me" href="index.html">Raffaele Sposito</a>
+    <ul><li><a class="u" href="index.html#progetti">Progetti</a></li><li><a class="u" href="metodo.html">Metodo</a></li><li><a class="u" href="chi-sono.html">Chi sono</a></li><li><a class="u" href="contanomi2.en.html" lang="en" hreflang="en">EN</a></li></ul>
+  </nav>
+
+  <header class="hero g">
+    <p class="role" data-enter><a class="u" href="index.html#progetti">Progetti</a> / 01</p>
+    <h1 data-enter="2">Contanomi</h1>
+    <p class="intro" data-enter="3">Un party game da giocare col telefono: vince chi scrive il nome meno diffuso in Italia, secondo i dati ISTAT.</p>
+    <p class="meta" data-enter="3">Web app · Online · 2026 · <a class="u" href="https://contanomi.vercel.app">Gioca su contanomi.vercel.app ↗</a></p>
+  </header>
+
+  <main>
+    <section class="g" aria-label="Prova un round di Contanomi">
+      <ol class="steps">
+        <li><button type="button" data-go="lobby"><b>1</b>Stanza</button></li>
+        <li><button type="button" data-go="round"><b>2</b>Round</button></li>
+        <li><button type="button" data-go="results"><b>3</b>Risultati</button></li>
+        <li><button type="button" data-go="final"><b>4</b>Classifica</button></li>
+      </ol>
+      <div class="why g" id="why" aria-live="polite"></div>
+      <div class="cn" id="cn"><svg class="bg32" id="bg" aria-hidden="true"></svg><main class="screen" id="screen"></main></div>
+      <div class="side">
+        <p class="hint" id="hint"></p>
+        <button type="button" id="reset">Ricomincia</button>
+        <p class="src">Numeri veri: nati in Italia dal 1999 al 2025, dall'archivio dei nomi ISTAT. Progetto non affiliato all'ISTAT.</p>
+      </div>
+    </section>
+
+    <div class="agents g"><span class="n">→</span><h2>Gli agenti del progetto</h2><p>Un backend engineer per punteggi e dati, un designer per pixel art e animazioni. Io decido le regole del gioco e il tono dei testi, e approvo ogni versione dopo averla giocata con gli amici.</p></div>
+
+    <div class="g"><div class="nums"><div><b>1</b>giorno</div><div><b>107</b>commit</div><div><b>4</b>modalità di gioco</div><div><b>27</b>anni di nomi, 1999–2025</div></div></div>
+
+    <a class="next" href="polisher2.html"><span class="n">02</span><b>Polisher</b><span class="t">Progetto successivo · App personale per Mac</span></a>
+  </main>
+
+  <footer><span>Schermate di Contanomi con il suo CSS e i suoi sprite. Progetto personale, non affiliato all'ISTAT.</span>
+    <ul><li><a class="u" href="https://www.linkedin.com/in/raffaelesposito99/">LinkedIn</a></li><li><a class="u" href="mailto:raffaele.sposito@outlook.com">Email</a></li></ul>
+  </footer>
+</div>
+<script src="contanomi-sprites.js"></script>
+<script>
+// Markup, copy and sprites from ../Contanomi/src (Lobby.tsx, Game.tsx, Dialog.tsx, Background.tsx, sprites.ts).
+// Scoring is scoreRound() from supabase/functions/_shared/scoring.ts. Counts fetched once from ISTAT (2 Dec 2026).
+// AVATARS, ICONS and PUPO are globals from contanomi-sprites.js.
+const ISTAT={BRUNILDE:{m:1,f:45},BORTOLO:{m:4,f:0},BIANCA:{m:38,f:33658},BRUNO:{m:6835,f:21},BRIZZOLA:{m:0,f:0},OTTAVIO:{m:0,f:0},BEATRICE:{m:176,f:75057}};
+const IDEAS=['Brunilde','Bortolo','Bianca','Bruno','Brizzola','Ottavio'];
+const LETTER='B', CODE='KQGR2F';
+// One round only: the ranking is this round's points.
+const BEFORE={me:0,giulia:0,marco:0};
+const BOTS={giulia:['BEATRICE','f'],marco:['BRUNO','m']};
+const GENDER={m:'Maschio',f:'Femmina'};
+const MEDALS=['gold','silver','bronze'];
+const $=id=>document.getElementById(id), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,reduced?0:ms));
+const fmt=n=>n.toLocaleString('it-IT');
+
+function sprite(d,px=3,label){
+  let r='';
+  d.rows.forEach((row,y)=>{for(let x=0;x<row.length;){const c=row[x];let x2=x+1;while(x2<row.length&&row[x2]===c)x2++;if(c!=='.')r+=`<rect x="${x}" y="${y}" width="${x2-x}" height="1" fill="${d.pal[c]}"/>`;x=x2}});
+  const w=d.rows[0].length,h=d.rows.length;
+  return `<svg width="${w*px}" height="${h*px}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}>${r}</svg>`;
+}
+
+// Background.tsx, same seed: sunset, stars, hills, fireflies.
+function background(){
+  const W=195,H=422,HOR=190,SKY=['#1b0b3a','#2b1055','#43186b','#62207a','#86297f','#ad3a7e','#d4537a','#f07568','#ff9b5c','#ffc46b'];
+  let a=7;const rnd=()=>{a=(a+0x6d2b79f5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296};
+  const ri=n=>Math.floor(rnd()*n);let s='';const add=(x,y,w,h,f)=>s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+  const bh=HOR/SKY.length;
+  SKY.forEach((c,i)=>{const y0=Math.round(i*bh),y1=Math.round((i+1)*bh);add(0,y0,W,y1-y0,c);if(i+1<SKY.length)add(0,y1-2,W,2,`url(#d${i})`)});
+  for(let i=0;i<Math.floor(38*HOR/178);i++)add(ri(W),ri(Math.max(20,Math.floor(HOR*.4))),1,1,['#ffffff','#ffe9a8','#c9b8ff'][ri(3)]);
+  const cx=148,r=24;
+  for(let y=HOR-r;y<HOR;y++){if(y===HOR-9||y===HOR-5||y===HOR-2)continue;const dx=Math.floor(Math.sqrt(r*r-(y-HOR)**2)),t=(y-(HOR-r))/r;add(cx-dx,y,2*dx,1,t<.35?'#fff2a8':t<.65?'#ffd36b':'#ff9a52')}
+  for(const [fx,fy,w] of [[18,.54,34],[110,.66,26],[60,.79,40]]){const y=Math.floor(HOR*fy);add(fx+4,y,w-8,2,'#ffb3c1');add(fx,y+2,w,3,'#f88aa6');add(fx+2,y+5,w-4,1,'#d4608d')}
+  const layer=(base,amps,col,shade)=>{for(let x=0;x<W;x++){const top=Math.floor(base+amps.reduce((t,[a,f,p])=>t+a*Math.sin(x/f+p),0));add(x,top,1,H-top,col);add(x,top,1,1,shade)}};
+  layer(HOR-10,[[6,13,0],[3,5,1]],'#7a3478','#a8508f');layer(HOR-2,[[5,17,2],[2,7,0]],'#4a1f5e','#6e3483');layer(HOR+6,[[4,23,4],[2,9,1]],'#2a1442','#4b2a6e');
+  ['#221038','#1d0d32','#180a2b','#140824'].forEach((c,i)=>{const y0=HOR+14+i*58;if(y0<H)add(0,y0,W,H-y0,c)});
+  let ff='';for(let i=0;i<16;i++){const x=4+ri(W-8),y=HOR+20+ri(H-8-HOR-20);ff+=`<g class="ff" style="animation-delay:${(i*.37)%3}s"><rect x="${x-1}" y="${y}" width="3" height="1" fill="#e6ff8a" opacity=".35"/><rect x="${x}" y="${y}" width="1" height="1" fill="#e6ff8a"/></g>`}
+  const defs=SKY.slice(0,-1).map((c,i)=>`<pattern id="d${i}" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="${c}"/><rect width="1" height="1" fill="${SKY[i+1]}"/><rect x="1" y="1" width="1" height="1" fill="${SKY[i+1]}"/></pattern>`).join('');
+  const bg=$('bg');bg.setAttribute('viewBox',`0 0 ${W} ${H}`);bg.setAttribute('preserveAspectRatio','none');bg.setAttribute('shape-rendering','crispEdges');
+  bg.innerHTML=`<style>@media (prefers-reduced-motion:no-preference){.ff{animation:cn-ff 3s steps(3) infinite}}@keyframes cn-ff{50%{opacity:.2}}</style><defs>${defs}</defs>${s}${ff}`;
+}
+
+// scoreRound() from scoring.ts: rarest valid name gets N points, then N-1…; ties share the higher score.
+function scoreRound(players,entries,rule={}){
+  const byUser=new Map(entries.map(e=>[e.userId,e])), same=new Map();
+  for(const e of byUser.values()){const k=`${e.name}|${e.gender}`;same.set(k,(same.get(k)??0)+1)}
+  const scores=new Map(), valid=[];
+  for(const userId of players){
+    const e=byUser.get(userId), zero=(reason,total=0)=>scores.set(userId,{userId,total,points:0,reason});
+    if(!e)zero('nessuna risposta');
+    else if(rule.letter&&!e.name.startsWith(rule.letter))zero('lettera sbagliata');
+    else if(!e.found||e.total<=0)zero('nome non trovato');
+    else if(same.get(`${e.name}|${e.gender}`)>1)zero('duplicato',e.total);
+    else valid.push({userId,total:e.total});
+  }
+  valid.sort((a,b)=>a.total-b.total);
+  for(const e of valid)scores.set(e.userId,{userId:e.userId,total:e.total,points:valid.length-valid.findIndex(v=>v.total===e.total),reason:null});
+  return players.map(p=>scores.get(p));
+}
+console.assert(scoreRound(['a','b','c'],[{userId:'a',name:'BRUNO',gender:'m',found:true,total:6835},{userId:'b',name:'BRUNO',gender:'m',found:true,total:6835},{userId:'c',name:'BEATRICE',gender:'f',found:true,total:75057}],{letter:'B'}).map(s=>s.points).join()==='0,0,1','scoreRound: duplicates score 0');
+
+// One state drives the phone, the step bar, the decision text and the hint.
+let S;
+function reset(){S={view:'lobby',avatar:0,pick:null,gender:null,sent:false,counting:false,note:null,learned:S?.learned||false,busy:false};render(true)}
+const players=()=>[{id:'me',nickname:'Ospite',avatar:S.avatar},{id:'giulia',nickname:'Giulia',avatar:15},{id:'marco',nickname:'Marco',avatar:13}];
+const nick=id=>id==='me'?'Tu':players().find(p=>p.id===id).nickname;
+function entries(){
+  const e=Object.entries(BOTS).map(([userId,[name,gender]])=>({userId,name,gender,found:true,total:ISTAT[name][gender]}));
+  if(S.sent){const name=IDEAS[S.pick].toUpperCase(),total=ISTAT[name][S.gender];e.unshift({userId:'me',name,gender:S.gender,found:total>0,total})}
+  return e;
+}
+const round=()=>scoreRound(['me','giulia','marco'],entries(),{letter:LETTER});
+function totals(){const t={...BEFORE};round().forEach(s=>t[s.userId]+=s.points);return Object.entries(t).sort((a,b)=>b[1]-a[1])}
+const rankOf=(p,all)=>1+all.filter(x=>x>p).length;
+
+function render(fresh){
+  document.querySelectorAll('.steps button').forEach(b=>{b.dataset.go===S.view?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');b.disabled=S.busy});
+  const k=document.activeElement?.closest?.('#cn')?document.activeElement.dataset.k:null, sc=$('screen'), top=sc.scrollTop;
+  sc.className=`screen ${S.view==='lobby'?'lobby':'game'}${fresh?'':' still'}`;
+  sc.innerHTML={lobby,round:roundView,results,final}[S.view]();
+  if(fresh)sc.scrollTop=0;else{sc.scrollTop=top;k&&sc.querySelector(`[data-k="${k}"]`)?.focus()}
+  why();hint();
+}
+
+const win=(title,tab,cls,body)=>`<section class="win-wrap">${title?`<h2 class="win-tab win-tab--${tab}">${title}</h2>`:''}<div class="win ${cls}">${body}</div></section>`;
+const dialog=(text,mood='calm',more=true)=>`<div class="win-wrap"><div class="win dialog"><div class="dialog-who"><div class="dialog-portrait">${sprite(PUPO[mood],3)}</div><span class="dialog-name">PUPO</span></div><p class="dialog-text" aria-live="polite">${text}</p>${more?'<span class="dialog-more" aria-hidden="true"></span>':''}</div></div>`;
+const tile=(p,{me,host,done=true}={})=>`<div class="ptile${me?' ptile--me':''}${done?'':' ptile--wait'}">${host?'<span class="crown" role="img" aria-label="host"></span>':''}${sprite(AVATARS[p.avatar],3,`avatar di ${p.nickname}: ${AVATARS[p.avatar].title}`)}</div>`;
+const hl=t=>`<strong class="hl">${t}</strong>`;
+
+function lobby(){
+  const [me,...others]=players();
+  return win('GIOCATORI (3)','gold','',`<ul class="pgrid"><li class="pcell pcell--me"><div class="pick">
+    <button type="button" class="pick-arrow" data-k="prev" data-avatar="-1" aria-label="Avatar precedente libero"><span class="tri tri--left" aria-hidden="true"></span></button>
+    ${tile(me,{me:true,host:true})}
+    <button type="button" class="pick-arrow" data-k="next" data-avatar="1" aria-label="Avatar successivo libero"><span class="tri tri--right" aria-hidden="true"></span></button></div>
+    <span class="pname">${me.nickname} <span class="muted">(tu)</span></span></li>
+    ${others.map(p=>`<li class="pcell">${tile(p)}<span class="pname">${p.nickname}</span></li>`).join('')}
+    </ul>`)+
+  win('CODICE STANZA','mint','code-win',`<button type="button" class="code-btn" data-k="code" data-note="invite" aria-label="Copia il codice ${CODE}">${CODE}</button><button type="button" class="btn-on invite-btn" data-k="invite" data-note="invite">INVITA</button>`)+
+  win('REGOLE','pink','cn-rules',`<div class="rule"><span class="rule-label" id="mode-label">Modalità</span><div role="group" aria-labelledby="mode-label" class="cn-seg">
+    ${['Classica','Lettera','Anno','Indovina','Mista'].map(m=>`<button type="button" class="${m==='Lettera'?'btn-on':'btn-off'}" aria-pressed="${m==='Lettera'}" data-k="mode-${m}" data-note="modes">${m}</button>`).join('')}</div></div>
+    <div class="steppers">${[['Round','1'],['Timer','NO']].map(([l,v])=>`<div class="rule"><span class="rule-label">${l}</span><div class="stepper"><button type="button" disabled aria-label="Meno">&minus;</button><span>${v}</span><button type="button" disabled aria-label="Più">+</button></div></div>`).join('')}</div>`)+
+  dialog(`Siamo in ${hl('3')}! Scegli le regole: quando premi INIZIA, si parte.`,'calm',false)+
+  `<div class="lobby-foot"><button class="btn-main" type="button" data-k="start" data-go="round">INIZIA!</button></div>`;
+}
+
+function roundView(){
+  const name=S.pick===null?'':IDEAS[S.pick], ok=S.pick!==null&&!!S.gender, all=players();
+  const line=S.counting?'Conto i bimbi… un attimo!':S.sent?`${hl(name.toUpperCase())}? Che classe! Speriamo che nessuno ci abbia pensato…`:`Dammi un nome con la ${hl(LETTER)}… ma uno che non ha <em class="pink">nessuno</em>!`;
+  const mood=S.counting?'wow':S.sent?'happy':'calm';
+  return `<header class="win-wrap"><div class="win hud"><div class="hud-top"><span class="hud-round">ROUND 1<span>/1</span></span><span class="chip win-tab--mint">LETTERA</span></div></div></header>
+  <div class="round-scene">${sprite(PUPO[mood],5,'PUPO, la mascotte')}<span class="scene-bubble" aria-hidden="true">${S.sent?'♥':'!?'}</span><div class="tile" role="img" aria-label="Lettera ${LETTER}">${LETTER}</div></div>
+  ${dialog(line,mood)}
+  ${S.sent?`<section class="win-wrap" role="status"><div class="win win--ok sent">${sprite(ICONS.checkOk,7)}<div class="sent-text"><span class="sent-label">INVIATO!</span><span class="sent-name">${name.toUpperCase()}</span><span class="sent-sub">${GENDER[S.gender]} · aspettiamo gli altri</span></div></div></section>`:
+  `<form class="win-wrap" id="form"><label class="win-tab win-tab--pink" for="name">LA TUA RISPOSTA</label><div class="win">
+    <div class="field"><input id="name" value="${name}" readonly placeholder="${LETTER}…" autocomplete="off"></div>
+    <div class="ideas"><span class="rule-label" id="ideas-label">Per la prova, scegli tra questi</span><div class="cn-seg" role="group" aria-labelledby="ideas-label">
+      ${IDEAS.map((n,i)=>`<button type="button" class="${S.pick===i?'btn-on':'btn-off'}" aria-pressed="${S.pick===i}" data-k="idea-${i}" data-idea="${i}">${n}</button>`).join('')}</div></div>
+    <div class="cn-seg cn-seg--2" role="group" aria-label="Genere">${['m','f'].map(g=>`<button type="button" class="${S.gender===g?'btn-on':'btn-off'}" aria-pressed="${S.gender===g}" data-k="g-${g}" data-gender="${g}">${GENDER[g]}</button>`).join('')}</div>
+    <button class="btn-main" type="submit" data-k="send" ${ok?'':'disabled'}>INVIA</button>
+    ${ok?'':`<p class="btn-hint">${S.pick===null?'SCRIVI UN NOME':'SCEGLI MASCHIO O FEMMINA'}</p>`}
+  </div></form>`}`;
+}
+
+const face=(id,px=2,crown=false)=>{const p=players().find(x=>x.id===id);return `<div class="face${crown?' face--crown':''}">${crown?'<span class="crown" role="img" aria-label="vincitore"></span>':''}${sprite(AVATARS[p.avatar],px,`avatar di ${p.nickname}`)}</div>`};
+function results(){
+  const subs=round().map(s=>({...s,...entries().find(e=>e.userId===s.userId)}));
+  const sorted=[...subs].sort((a,b)=>b.points-a.points), pts=sorted.map(s=>s.points), best=sorted.find(s=>s.name&&!s.reason&&s.total>0);
+  return `<div class="results-head"><span class="results-sub">ROUND 1/1 · LETTERA ${LETTER}</span><div class="banner-wrap"><h1 class="banner">RISULTATI</h1></div></div>
+  ${dialog(best?`${hl(best.name)}: solo ${fmt(best.total)} nati in Italia dal 1999 al 2025. Mi piace come suona!`:'Nessun nome valido questo round… peccato!','happy')}
+  <ol class="result-rows">${sorted.map((s,i)=>{const rank=rankOf(pts[i],pts),gold=rank===1&&pts[i]>0,struck=!!s.name&&!!s.reason;
+    const detail=s.name&&!s.reason?`${fmt(s.total)} ${s.gender==='f'?'nate':'nati'}`:null;
+    return `<li class="win-wrap" style="--i:${i};--n:${sorted.length}"><div class="win row${gold?' win--gold':''}"><span class="medal${rank<=3?` medal--${MEDALS[rank-1]}`:''}" aria-label="${rank}° posto">${rank}</span>${face(s.userId)}
+    <div class="row-text"><span class="row-name${struck?' row-name--struck':''}">${s.name}</span><span class="row-detail">${nick(s.userId)}${detail?` · ${detail}`:''}${s.reason?` · <span class="reason">${s.reason}</span>`:''}</span></div>
+    <span class="row-pts${pts[i]?'':' row-pts--zero'}">${pts[i]?'+'+pts[i]:'0'}</span></div></li>`}).join('')}</ol>
+  <div class="lobby-foot"><button class="btn-main" type="button" data-k="ranking" data-go="final">CLASSIFICA!</button></div>`;
+}
+
+const BURST=['....Y....','.Y..Y..Y.','..Y...Y..','....W....','YY.WWW.YY','....W....','..Y...Y..','.Y..Y..Y.','....Y....'];
+const BURSTS=[['left:24px;top:120px',4,'#ff9fbf'],['right:22px;top:96px',3,'#7ff0c8'],['right:54px;top:220px',2,'#ffd86b'],['left:70px;top:250px',2,'#9fb8ff']];
+function final(){
+  const sc=totals(), pts=sc.map(([,n])=>n), HEIGHTS=[136,96,70], label=id=>id==='me'?'Ospite (tu)':nick(id);
+  const r=round().map(s=>({...s,...entries().find(e=>e.userId===s.userId)})).filter(s=>s.name&&!s.reason&&s.total>0);
+  // The award looks at this round only (the app looks at the whole game): the visitor sees just this one.
+  const rarest=r.sort((a,b)=>a.total-b.total)[0];
+  return `<div class="fireworks" aria-hidden="true">${BURSTS.map(([pos,px,c])=>`<span style="${pos}">${sprite({rows:BURST,pal:{Y:c,W:'#ffffff'}},px)}</span>`).join('')}</div>
+  <div class="banner-wrap"><h1 class="banner">CLASSIFICA FINALE</h1></div>
+  <ol class="podium" aria-label="Podio">${[1,0,2].map(i=>{const [id,n]=sc[i],rank=rankOf(n,pts);
+    return `<li class="podium-step" style="--d:${(3-Math.min(rank,3))*.5}s">${face(id,3,rank===1)}<span class="podium-name">${label(id)}</span><div class="podium-block medal--${MEDALS[Math.min(rank,3)-1]}" style="height:${HEIGHTS[Math.min(rank,3)-1]}px"><span class="podium-rank">${rank}</span><span class="podium-pts">${n} PT</span></div></li>`}).join('')}</ol>
+  ${dialog(`Ho deciso: mi chiamerò ${hl(rarest.name)}! Grazie, ${rarest.userId==='me'?'Ospite':nick(rarest.userId)}.`,'happy')}
+  ${win('IL NOME PIÙ RARO','mint','award',`<span class="award-name">${rarest.name}</span><span class="muted">${label(rarest.userId)} · solo ${fmt(rarest.total)} ${rarest.gender==='f'?'nate':'nati'} dal 1999 al 2025</span>`)}
+  <div class="lobby-foot"><button class="btn-main btn-main--long" type="button" data-k="lobby" data-go="lobby">TORNA ALLA LOBBY</button><p class="btn-hint">TUTTI TORNANO NELLA STANZA</p></div>`;
+}
+
+const WHY={
+  lobby:['01','Una stanza, un link',"Chi crea la stanza manda il link. Gli amici entrano dal telefono con un nickname: niente account, niente app."],
+  invite:['01','Un codice da dire ad alta voce',"Sei caratteri, senza I, L, O, 0 e 1 che si confondono. Si copia, si condivide o si detta a voce."],
+  modes:['01','Una regola, quattro varianti',"Classica, Lettera, Anno e Indovina: sempre il nome più raro, con un vincolo diverso. Qui si gioca Lettera."],
+  round:['02','Una risposta, nascosta',"Un nome e basta. Nessuno vede le risposte degli altri finché non hanno risposto tutti."],
+  results:['03','Vince il più raro',"Il nome valido con meno nati dal 1999 al 2025 prende più punti. I numeri sono quelli dell'ISTAT."],
+  duplicato:['03','Doppione, zero a tutti',"Se due giocatori scrivono lo stesso nome, nessuno dei due prende punti. Il gioco è pensare ciò che gli altri non pensano."],
+  'nome non trovato':['03','Vuoto vuol dire zero',"L'ISTAT non dà dati né per i nomi inventati né per quelli sotto la soglia di privacy. Non si distinguono, quindi valgono zero."],
+  'lettera sbagliata':['03','La regola del round',"Il round chiede la B: un nome con un'altra iniziale vale zero, anche se è rarissimo."],
+  final:['04','Il punteggio lo fa il server',"Dati ISTAT e punteggi passano dal server, non dal telefono: nessuno può barare. I nomi già cercati restano in cache."],
+};
+let shown='';
+function why(){
+  const mine=S.view==='results'?round()[0].reason:null;
+  const key=S.note||(mine&&WHY[mine]?mine:S.view);
+  if(key===shown)return;
+  const first=!shown;shown=key;
+  const [n,h,p]=WHY[key], box=$('why');box.classList.add('swap');
+  setTimeout(()=>{box.innerHTML=`<span class="n">${n} / 04</span><h2>${h}</h2><p>${p}</p>`;box.classList.remove('swap')},reduced||first?0:160);
+}
+function hint(){
+  const t={lobby:'Premi INIZIA: si gioca un round solo.',
+    round:S.sent?'Hanno risposto tutti: si rivela il risultato.':S.pick===null?'Scegli un nome con la B, poi maschio o femmina.':!S.gender?'Ora maschio o femmina.':'Premi INVIA.',
+    results:'Vai alla classifica, o premi Ricomincia per provare un altro nome.',
+    final:'Torna alla lobby e prova un altro nome.'}[S.view];
+  const h=$('hint');h.textContent=t;h.classList.toggle('gone',S.learned&&S.view!=='final');
+}
+
+function go(view){
+  if(S.busy)return;
+  S.note=null;
+  if(view==='lobby'){S.pick=null;S.gender=null;S.sent=false;S.learned=S.learned||S.view==='final'}
+  // Results and ranking need an answer: without one, step 3 and 4 play a default round (Brunilde, femmina).
+  if((view==='results'||view==='final')&&!S.sent){S.pick=0;S.gender='f';S.sent=true}
+  S.view=view;render(true);
+}
+async function send(){
+  S.sent=true;S.busy=true;S.note=null;render();
+  await wait(1100);S.counting=true;render();
+  await wait(900);S.counting=false;S.busy=false;S.view='results';render(true);
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.id==='reset'){S.busy=false;return reset()}
+  if(S.busy)return;
+  if(t.dataset.go)return go(t.dataset.go);
+  if(t.dataset.note){S.note=t.dataset.note;return why()}
+  if(t.dataset.avatar){S.avatar=(S.avatar+ +t.dataset.avatar+AVATARS.length)%AVATARS.length;while([15,13].includes(S.avatar))S.avatar=(S.avatar+ +t.dataset.avatar+AVATARS.length)%AVATARS.length;return render()}
+  if(t.dataset.idea){S.pick=+t.dataset.idea;S.note=null;return render()}
+  if(t.dataset.gender){S.gender=t.dataset.gender;S.note=null;return render()}
+});
+document.addEventListener('submit',e=>{e.preventDefault();if(S.pick!==null&&S.gender&&!S.busy)send()});
+background();reset();
+</script>
+</body>
+</html>

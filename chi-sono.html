@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chi sono — Raffaele Sposito</title>
+<script src="progetto.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="progetto.css">
+<style>
+/* Chi sono: hero, bio, path as phase rows, skills as rules. */
+.bio{grid-column:7/13}
+.bio p{color:var(--soft);max-width:38em}
+.bio p+p{margin-top:16px}
+.rules h3{font-size:15px}
+.rules p{color:var(--soft)}
+/* Percorso as a timeline: one column per year 2018–2026, end years inclusive, bars show overlaps, current job in ink */
+.tl,.axis{display:grid;grid-template-columns:repeat(9,1fr)}
+.tl{list-style:none;padding:20px 0 0;row-gap:16px;border-top:1px solid var(--line)}
+.tl li{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
+.tl h3,.tl p{grid-column:1/-1}
+.tl h3{font:500 15px/1.4 var(--sans)}
+.tl p{font-size:14px;color:var(--soft)}
+/* year ticks on each bar's track only, so they never cross the text */
+.tl li::before{content:'';grid-column:1/-1;grid-row:3;height:12px;margin-top:8px;border-right:1px solid var(--line);background:linear-gradient(to right,var(--line) 1px,transparent 1px) 0 0/calc(100%/9) 100%}
+.tl i{grid-column:var(--c);grid-row:3;align-self:center;height:4px;margin-top:8px;border-radius:2px;background:var(--muted)}
+/* "today": the current job ends in a dot instead of a cut edge */
+.tl .now i{position:relative;background:var(--ink)}
+.tl .now i::after{content:'';position:absolute;right:-4px;top:50%;width:8px;height:8px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--bg);transform:translateY(-50%)}
+.axis{margin-top:20px;padding-top:8px;border-top:1px solid var(--line);font:400 12px var(--mono);color:var(--muted)}
+@media (max-width:520px){.axis span:nth-child(2n){visibility:hidden}}
+@media (max-width:820px){.bio{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="bar"><a class="me" href="index.html">Raffaele Sposito</a>
+    <ul><li><a class="u" href="index.html#progetti">Progetti</a></li><li><a class="u" href="metodo.html">Metodo</a></li><li><a class="u" href="chi-sono.html" aria-current="page">Chi sono</a></li><li><a class="u" href="chi-sono.en.html" lang="en" hreflang="en">EN</a></li></ul>
+  </nav>
+
+  <header class="hero g">
+    <p class="role" data-enter>AI Product &amp; Content Specialist · Roma</p>
+    <h1 data-enter="2">Chi sono</h1>
+    <p class="intro" data-enter="3">Scrivo come parla un prodotto e lo costruisco con un team di agenti AI.</p>
+  </header>
+
+  <main>
+    <section class="phase g"><span class="n">01</span><h2>Da dove vengo</h2>
+      <div class="bio">
+        <p>Ho studiato Media Studies a Groningen, specializzandomi in transmedia storytelling.</p>
+        <p>Poi ho scritto per le aziende: rebranding, tone of voice, siti, social e servizi digitali.</p>
+        <p>Oggi in Accenture lavoro con i modelli linguistici, tra prompt e chatbot. Nei miei progetti guido un team di agenti AI, dall'idea al rilascio.</p>
+      </div></section>
+
+    <section class="phase g"><span class="n">02</span><h2>Cosa faccio</h2>
+      <div class="body"><div class="rules">
+        <div><h3>Progettazione di prodotto</h3><p>Dall'idea alla specifica, ai flussi, al rilascio.</p></div>
+        <div><h3>Lavoro con agenti AI</h3><p>Piano, team di agenti su misura, verifica prima di ogni merge.</p></div>
+        <div><h3>Prompt e conversation design</h3><p>Prompt per modelli linguistici, persona e flussi di chatbot.</p></div>
+        <div><h3>UX writing e tone of voice</h3><p>Nomi, voce e testi di app e servizi digitali.</p></div>
+      </div></div></section>
+
+    <section class="phase g"><span class="n">03</span><h2>Percorso</h2>
+      <div class="body"><ol class="tl" aria-label="Percorso dal 2018 a oggi">
+        <li style="--c:1/5"><h3>Laurea in Media Studies · Università di Groningen</h3><p>2018 – 2021 · Comunicazione e transmedia storytelling</p><i></i></li>
+        <li style="--c:1/9"><h3>Content Developer · Customer Management IT</h3><p>2018 – 2025 · Rebranding, tone of voice e comunicazione</p><i></i></li>
+        <li style="--c:4/6"><h3>Copywriter · Freelance</h3><p>2021 – 2022 · Testi per agenzie e aziende</p><i></i></li>
+        <li class="now" style="--c:8/10"><h3>Custom Software Engineering Analyst · Accenture</h3><p>2025 – oggi · Prompt e chatbot su modelli linguistici</p><i></i></li>
+      </ol>
+      <div class="axis" aria-hidden="true"><span>2018</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div></div></section>
+
+    <a class="next" href="metodo.html"><span class="n">→</span><b>Metodo</b><span class="t">Come lavoro con gli agenti</span></a>
+  </main>
+
+  <footer><p>Per parlare di prodotti, scrittura e progetti, mi trovi qui.</p>
+    <ul><li><a class="u" href="https://www.linkedin.com/in/raffaelesposito99/">LinkedIn</a></li><li><a class="u" href="mailto:raffaele.sposito@outlook.com">Email</a></li></ul>
+  </footer>
+</div>
+</body>
+</html>

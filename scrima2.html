@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrima — Raffaele Sposito</title>
+<script src="progetto.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Archivo:ital,wdth,wght@1,125,900&family=Inter:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="progetto.css">
+<style>
+/* v2: one sentence, a guided match in Scrima's own screens (rendered from the brand generator), the decision above. */
+.hero{padding-bottom:40px}
+.hero .meta{grid-column:1/-1;margin-top:28px;font-size:14px;color:var(--muted)}
+
+/* step bar */
+.steps{grid-column:1/-1;scroll-margin-top:72px;display:flex;gap:4px;list-style:none;padding:0;font-size:13px}
+.steps li{flex:1;display:flex}
+.steps button{flex:1;font:inherit;color:var(--muted);background:none;border:0;border-bottom:1px solid var(--line);padding:6px 14px 8px 0;cursor:pointer;text-align:left;transition:color .15s,border-color .15s}
+.steps button b{font:400 12px var(--mono);margin-right:8px}
+.steps button:hover{color:var(--soft)}
+.steps button[aria-current=step]{color:var(--ink);border-color:var(--ink)}
+.steps .sm{display:none}
+
+/* the decision for the current step, in the home's row grammar */
+.why{grid-column:1/-1;padding:22px 0 24px;min-height:112px;transition:opacity .2s}
+.why.swap{opacity:0}
+.why .n{grid-column:1/2;font:400 13px var(--mono);color:var(--muted);padding-top:4px}
+.why h2{grid-column:2/6;font:500 19px/1.35 var(--sans);letter-spacing:-.01em}
+.why p{grid-column:7/13;color:var(--soft);max-width:38em}
+
+/* the phone: a 390x844 screen scaled to fit (--s set by the script) */
+.sc{--s:1;grid-column:2/7;justify-self:start;position:relative;width:calc(390px*var(--s));height:calc(844px*var(--s));border-radius:calc(44px*var(--s));overflow:hidden;background:#0E0F0C;box-shadow:0 0 0 1px #2a2d31,0 0 0 10px #121416,0 0 0 11px #2a2d31,0 24px 48px rgba(0,0,0,.45);margin:11px 0}
+.sc .scr{width:390px;height:844px;transform:scale(var(--s));transform-origin:0 0;font-size:16px;line-height:normal;text-align:left;transition:opacity .16s}
+.sc .scr.swap{opacity:0}
+.sc button,.sc a{cursor:pointer}
+.sc [data-off]{cursor:default}
+.sc [aria-disabled=true]{opacity:.35;cursor:not-allowed}
+.sc :focus-visible{outline:2px solid #C8F31D;outline-offset:2px}
+
+.side{grid-column:7/13;align-self:start;display:flex;flex-direction:column;gap:16px;padding-top:11px;font-size:14px;color:var(--soft)}
+.side .hint{transition:opacity .3s;min-height:44px}
+.side .hint.gone{opacity:0}
+.side button{align-self:start;font:inherit;color:var(--muted);background:none;border:0;padding:0;cursor:pointer}
+.side button:hover{color:var(--soft)}
+.side .src{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+
+.agents{border-top:1px solid var(--line);margin-top:64px;padding:22px 0}
+.agents .n{grid-column:1/2;font:400 13px var(--mono);color:var(--muted);padding-top:4px}
+.agents h2{grid-column:2/6;font:500 19px/1.35 var(--sans);letter-spacing:-.01em}
+.agents p{grid-column:7/13;color:var(--soft);max-width:38em}
+.nums{grid-column:2/-1;margin:40px 0 8px}
+
+@media (max-width:1080px){.sc{grid-column:1/7}.side{grid-column:7/13}}
+@media (max-width:820px){
+  .steps button{padding-right:6px}.steps button b{display:block;margin:0 0 2px}
+  /* "Dopo la partita" wraps in a quarter of 390px: short label on phones */
+  .steps .lg{display:none}.steps .sm{display:inline}
+  .why{min-height:0}.why .n,.why h2,.why p{grid-column:1/-1}.why .n{padding-bottom:6px}.why h2{margin-bottom:6px}
+  .sc{grid-column:1/-1;justify-self:center;border-radius:calc(36px*var(--s));margin:6px 0;box-shadow:0 0 0 1px #2a2d31,0 16px 32px rgba(0,0,0,.45)}
+  .side{grid-column:1/-1;padding-top:12px;gap:10px}.side .hint{min-height:0}
+  .nums{grid-column:1/-1}.agents h2,.agents p{grid-column:1/-1}.agents .n{grid-column:1/-1;padding-bottom:6px}.agents h2{margin-bottom:6px}
+}
+@media (prefers-reduced-motion:reduce){.sc .scr,.why,.side .hint{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="bar"><a class="me" href="index.html">Raffaele Sposito</a>
+    <ul><li><a class="u" href="index.html#progetti">Progetti</a></li><li><a class="u" href="metodo.html">Metodo</a></li><li><a class="u" href="chi-sono.html">Chi sono</a></li><li><a class="u" href="scrima2.en.html" lang="en" hreflang="en">EN</a></li></ul>
+  </nav>
+
+  <header class="hero g">
+    <p class="role" data-enter><a class="u" href="index.html#progetti">Progetti</a> / 04</p>
+    <h1 data-enter="2">Scrima</h1>
+    <p class="intro" data-enter="3">Un'app per telefono per le partite di calcetto: trovare i giocatori, prenotare il campo, pagare ognuno la sua quota.</p>
+    <p class="meta" data-enter="3">App per telefono · Prototipo e branding · 2026</p>
+  </header>
+
+  <main>
+    <section class="g" aria-label="Prova una partita su Scrima">
+      <ol class="steps">
+        <li><button type="button" data-go="home"><b>1</b>Trova</button></li>
+        <li><button type="button" data-go="pay"><b>2</b>Paga</button></li>
+        <li><button type="button" data-go="post"><b>3</b><span class="lg">Dopo la partita</span><span class="sm">Risultato</span></button></li>
+        <li><button type="button" data-go="rank"><b>4</b>Classifica</button></li>
+      </ol>
+      <div class="why g" id="why" aria-live="polite"></div>
+      <div class="sc" id="sc"><div class="scr" id="scr"></div></div>
+      <div class="side">
+        <p class="hint" id="hint"></p>
+        <button type="button" id="reset">Ricomincia</button>
+        <p class="src">Schermate generate dal codice del brand di Scrima: colori, caratteri e testi veri, dati di fantasia.</p>
+      </div>
+    </section>
+
+    <div class="agents g"><span class="n">→</span><h2>Gli agenti del progetto</h2><p>Un brand designer per nome, logo, colori e schermate, un UX writer per tono di voce e brand book. Io do il brief, scelgo la direzione e approvo ogni schermata.</p></div>
+
+    <div class="g"><div class="nums"><div><b>4</b>giorni</div><div><b>54</b>commit</div><div><b>9</b>schermate</div><div><b>44</b>contrasti verificati</div></div></div>
+
+    <a class="next" href="contanomi2.html"><span class="n">01</span><b>Contanomi</b><span class="t">Progetto successivo · Web app, online</span></a>
+  </main>
+
+  <footer><span>Scrima è un prototipo, non un'app pubblicata: schermate del brand con dati di fantasia, il codice dell'app non esiste ancora.</span>
+    <ul><li><a class="u" href="https://www.linkedin.com/in/raffaelesposito99/">LinkedIn</a></li><li><a class="u" href="mailto:raffaele.sposito@outlook.com">Email</a></li></ul>
+  </footer>
+</div>
+<script src="scrima-screens.js"></script>
+<script>
+// Screens come from scrima-screens.js (tools/scrima-demo/build_assets.py); this script only changes the parts tagged data-k.
+const {screens:SCREENS,rows:ROWS,t:T,icons:ICONS}=window.SCRIMA;
+const $=id=>document.getElementById(id), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,reduced?0:ms));
+const STEP={home:'home',detail:'home',pay:'pay',post:'post',rank:'rank'};
+// The goals table before this match (Calcetto del giovedì, novembre). Marco leads with 11; "Tu" adds what you score.
+const TABLE=[['Giulia',9],['Luca',8],['Andrea',6],['Sara',5]], LEADER=11, MY_BEFORE=3, TEAM_GOALS=7, MY_BEST=2;
+let S;
+function reset(){S={view:'home',slots:8,method:null,gol:0,assist:0,mvp:null,busy:false,note:null,learned:false};render(true)}
+
+const hook=(s,k)=>s.querySelector(`[data-k="${k}"]`);
+function slash(el,text,bg,fg){el.style.background=bg;el.firstElementChild.style.color=fg;el.firstElementChild.textContent=text}
+function bars(el,n){[...el.children].forEach((b,i)=>b.style.background=i<n?el.dataset.fill:el.dataset.empty);el.setAttribute('aria-label',`${n} su 10 posti presi`)}
+function disable(el,off){el.toggleAttribute('aria-disabled',off);if(off)el.setAttribute('aria-disabled','true')}
+
+function home(s){
+  const n=S.slots, b=hook(s,'bars');
+  b.dataset.fill=T['on-accent'];b.dataset.empty=T['on-accent']+'33';bars(b,n);
+  hook(s,'count').textContent=`5 contro 5 · ${n} su 10`;
+  n<10?slash(hook(s,'left'),`Mancano ${10-n}`,T['on-accent'],T.accent):slash(hook(s,'left'),'Confermata',T['on-accent'],T.accent);
+  hook(s,'card').setAttribute('aria-label',`Partita di oggi alle 21:00, Centro Aurora, ${n<10?'mancano '+(10-n):'confermata'}`);
+}
+function detail(s){
+  const n=S.slots, b=hook(s,'bars');
+  b.dataset.fill=T.accent;b.dataset.empty=T.border;bars(b,n);
+  hook(s,'count').firstChild.textContent=n;
+  hook(s,'who').textContent=n>8?`Tu, Luca e altri ${n-2}`:'Luca, Marco e altri 6';
+  n<10?slash(hook(s,'left'),`Mancano ${10-n}`,T.danger,T['on-danger']):slash(hook(s,'left'),'Confermata',T.accent,T['on-accent']);
+  if(n===10)hook(s,'note-icon').outerHTML=ICONS.ok;
+  if(n===10)hook(s,'note').innerHTML=`<b style="color:${T.text}">Campo confermato.</b> Le quote bloccate diventano addebiti: 6,00 € a testa, nessun posto non pagato.`;
+  const cta=hook(s,'cta'), lab=cta.firstElementChild;
+  if(n===8){lab.textContent='Unisciti';cta.dataset.act='join'}
+  else if(n===9){lab.textContent=S.busy?'Invito mandato…':'Invita un amico';cta.lastElementChild.textContent='';cta.dataset.act='invite';disable(cta,S.busy)}
+  else{lab.textContent='Dopo la partita';cta.lastElementChild.textContent='';cta.dataset.act='post'}
+}
+function pay(s){
+  const [on,off]=['apple','visa'].map(k=>s.querySelector(`[data-method="${k}"]`));
+  const style={on:on.getAttribute('style'),off:off.getAttribute('style'),markOn:on.lastElementChild.outerHTML,markOff:off.lastElementChild.outerHTML};
+  for(const el of [on,off]){const sel=S.method===el.dataset.method;el.setAttribute('style',sel?style.on:style.off);el.setAttribute('aria-pressed',sel);el.lastElementChild.outerHTML=sel?style.markOn:style.markOff}
+  const cta=hook(s,'cta');cta.dataset.act='lock';disable(cta,!S.method||S.busy);
+  if(S.busy)cta.firstElementChild.textContent='Blocco…';
+}
+function post(s){
+  hook(s,'gol').textContent=S.gol;hook(s,'assist').textContent=S.assist;
+  s.querySelectorAll('[data-step]').forEach(b=>{const [k,d]=b.dataset.step.split(':');disable(b,!canStep(k,+d))});
+  hook(s,'record').style.display=S.gol>MY_BEST?'flex':'none'; // inline display:flex beats [hidden]
+  hook(s,'rec-text').textContent=`${S.gol} gol in una partita: il tuo massimo.`;
+  // MVP: the generator's selected look is Marco's; copy it to the visitor's pick
+  const btns=[...s.querySelectorAll('[data-mvp]')], marco=btns.find(b=>b.dataset.mvp==='Marco'), other=btns.find(b=>b.dataset.mvp==='Giulia');
+  const look={on:[marco.firstElementChild.getAttribute('style'),marco.lastElementChild.getAttribute('style')],off:[other.firstElementChild.getAttribute('style'),other.lastElementChild.getAttribute('style')]};
+  btns.forEach(b=>{const sel=S.mvp===b.dataset.mvp,[a,l]=sel?look.on:look.off;b.firstElementChild.setAttribute('style',a);b.lastElementChild.setAttribute('style',l);b.setAttribute('aria-pressed',sel)});
+  hook(s,'cta').dataset.act='rank';
+}
+function canStep(k,d){const v=S[k]+d, o=k==='gol'?S.assist:S.gol;return v>=0&&v+o<=TEAM_GOALS}
+function rank(s){
+  const mine=MY_BEFORE+S.gol, list=[...TABLE.map(([n,v])=>({n,v})),{n:'Tu',v:mine}].sort((a,b)=>b.v-a.v||(a.n==='Tu'?-1:b.n==='Tu'?1:0));
+  let pos=1;
+  hook(s,'rows').innerHTML=list.map((r,i)=>{if(i&&r.v<list[i-1].v)pos=i+1;
+    return (r.n==='Tu'?ROWS.me:ROWS.other).replace('{pos}',String(pos+1).padStart(2,'0')).replace('{ini}',r.n.slice(0,2).toUpperCase()).replace('{name}',r.n).replace('{v}',r.v)}).join('');
+  [...hook(s,'rows').children].forEach((r,i,a)=>r.style.borderBottom=i<a.length-1?`1px solid ${T.border}`:'0');
+  const second=list[0];
+  hook(s,'lead').firstElementChild.textContent=`+${LEADER-second.v} su ${second.n==='Tu'?'di te':second.n}`;
+}
+
+const FILL={home,detail,pay,post,rank};
+function render(swap){
+  const box=$('scr'), draw=()=>{
+    box.innerHTML=SCREENS[S.view];
+    const s=box.firstElementChild;
+    // links and buttons the demo does not use stay visible but inert
+    s.querySelectorAll('a,button').forEach(el=>{if(!el.matches('[data-k],[data-method],[data-step],[data-mvp]'))el.setAttribute('data-off','')});
+    s.querySelectorAll('a[data-off]').forEach(a=>{a.removeAttribute('href');a.setAttribute('aria-disabled','true')});
+    s.querySelectorAll('[data-off]').forEach(el=>el.tabIndex=-1);
+    hook(s,'card')?.setAttribute('href','#');
+    FILL[S.view](s);
+  };
+  if(swap&&!reduced){box.classList.add('swap');setTimeout(()=>{draw();box.classList.remove('swap')},140)}else draw();
+  document.querySelectorAll('.steps button').forEach(b=>b.dataset.go===(S.view==='detail'&&S.slots>8?'pay':STEP[S.view])?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+  why();hint();
+}
+
+const WHY={
+  home:['01','Il numero che conta',"La home mostra cosa si gioca stasera e quanti posti mancano. Chi cerca una partita cerca un posto libero: è il dato più grande."],
+  detail:['01','Il campo si conferma quando è pieno',"Una partita resta in sospeso finché non entrano tutti. Se alla scadenza mancano giocatori, si annulla da sola e nessuno paga."],
+  pay:['02','Solo un blocco, non un addebito',"Entrare vuol dire bloccare la quota sulla carta. Si addebita solo se la partita si gioca."],
+  nomethod:['02','Prima il metodo',"Senza un metodo scelto il pulsante resta spento: un posto si prende solo con la quota bloccata."],
+  joined:['02','Un posto preso è un posto pagato',"Sei dentro e la tua quota è bloccata. Manca un giocatore: quando entra, il campo si conferma per tutti."],
+  full:['02','Dieci su dieci',"Con l'ultimo posto il campo è confermato e i blocchi diventano addebiti. Chi organizza non rincorre nessuno per le quote."],
+  post:['03','Due tocchi, a fine partita',"Ognuno segna i suoi gol e assist e vota un MVP, ancora negli spogliatoi. La classifica fa il resto."],
+  record:['03','Un punto esclamativo per schermata',"Il tono di voce di Scrima ne concede uno solo: qui lo prende il record personale, la notizia della serata."],
+  mvp:['03','Il voto dopo la partita',"Ogni giocatore vota un MVP, non sé stesso. I voti finiscono nella classifica del gruppo, alla voce MVP."],
+  rank:['04','La classifica del gruppo',"I gol di stasera entrano subito nella classifica del mese. Il primo ha la scheda grande, con il distacco dal secondo."],
+};
+let shown='';
+function why(){
+  const key=S.note||(S.view==='detail'&&S.slots>8?(S.slots<10?'joined':'full'):S.view==='pay'&&!S.method?'nomethod':S.view);
+  if(key===shown)return;
+  const first=!shown;shown=key;
+  const [n,h,p]=WHY[key], box=$('why');box.classList.add('swap');
+  setTimeout(()=>{box.innerHTML=`<span class="n">${n} / 04</span><h2>${h}</h2><p>${p}</p>`;box.classList.remove('swap')},reduced||first?0:160);
+}
+function hint(){
+  const t={home:'Apri la partita delle 21:00 al Centro Aurora.',
+    detail:S.slots===8?'Mancano due posti: premi Unisciti.':S.slots===9?'Manca un giocatore: invita un amico.':'Partita confermata: vai al dopo partita.',
+    pay:S.method?'Premi Blocca.':'Scegli Apple Pay o la carta.',
+    post:'Segna i tuoi gol, vota un MVP, poi salva.',
+    rank:'Ricomincia e prova con più gol: la classifica cambia.'}[S.view];
+  const h=$('hint');h.textContent=t;h.classList.toggle('gone',S.learned&&S.view!=='rank');
+}
+
+function go(view){
+  if(S.busy)return;
+  S.note=null;
+  // Steps 3 and 4 need a played match: jumping there fills the match first.
+  if((view==='post'||view==='rank')&&S.slots<10){S.slots=10;S.method=S.method||'apple'}
+  if(view==='pay'&&S.slots>8)view='detail';
+  S.view=view;render(true);
+}
+async function act(a){
+  if(a==='join')return go('pay');
+  if(a==='lock'){S.busy=true;render();await wait(700);S.busy=false;S.slots=9;S.view='detail';return render(true)}
+  if(a==='invite'){S.busy=true;render();await wait(1200);S.busy=false;S.slots=10;return render()}
+  if(a==='post')return go('post');
+  if(a==='rank'){S.learned=true;return go('rank')}
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.closest('#sc'))e.preventDefault();
+  if(t.id==='reset')return reset();
+  if(S.busy||t.hasAttribute('data-off')||t.getAttribute('aria-disabled')==='true')return;
+  if(t.dataset.go)return go(t.dataset.go);
+  const k=t.dataset.k;
+  if(k==='card')return go('detail');
+  if(k==='back')return go({detail:'home',pay:'detail',post:'detail'}[S.view]);
+  if(k==='cta')return act(t.dataset.act);
+  if(t.dataset.method){S.method=t.dataset.method;return render()}
+  if(t.dataset.step){const [k2,d]=t.dataset.step.split(':');S[k2]+= +d;S.note=k2==='gol'&&+d>0&&S.gol===MY_BEST+1?'record':null;return render()}
+  if(t.dataset.mvp&&t.dataset.mvp!=='Altri 4 giocatori'){S.mvp=S.mvp===t.dataset.mvp?null:t.dataset.mvp;S.note=S.mvp?'mvp':null;return render()}
+});
+
+// Fit the 390x844 screen: never wider than the column, and on desktop about one viewport tall.
+function fit(){
+  const sc=$('sc'), w=sc.parentElement.clientWidth, narrow=innerWidth<=820;
+  const s=Math.min(1,(narrow?w:w*5/12)/390,narrow?1:Math.max(.8,(innerHeight-80)/844));
+  sc.style.setProperty('--s',s.toFixed(3));
+}
+// Mobile: the decision row takes the height of its longest text, so the phone below does not jump between steps.
+function whyHeight(){
+  const box=$('why');box.style.minHeight='';
+  if(innerWidth>820)return;
+  const c=box.cloneNode();c.removeAttribute('id');c.setAttribute('aria-hidden','true');
+  c.style.cssText=`position:absolute;visibility:hidden;width:${box.offsetWidth}px`;
+  box.parentElement.appendChild(c);
+  const h=Math.max(...Object.values(WHY).map(([n,t,p])=>(c.innerHTML=`<span class="n">${n} / 04</span><h2>${t}</h2><p>${p}</p>`,c.offsetHeight)));
+  c.remove();box.style.minHeight=h+'px';
+}
+addEventListener('resize',()=>{fit();whyHeight()});fit();
+
+// self-check: the goals table always ranks and the stepper never passes the team's 7 goals
+(()=>{const s0=S;S={gol:7,assist:0};console.assert(!canStep('gol',1)&&!canStep('assist',1),'stepper cap');S={gol:0,assist:7};console.assert(!canStep('gol',1),'assist cap');S=s0})();
+reset();whyHeight();
+document.fonts.ready.then(whyHeight);
+</script>
+</body>
+</html>

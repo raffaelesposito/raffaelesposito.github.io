@@ -1,0 +1,1974 @@
+/* Leasey src/styles.css scoped to .win by tools/leasey-demo/build_assets.py: do not edit by hand. */
+@scope (.win) {
+/* One light theme: near-white paper with a faint warm tint, teal from the logo as the only accent.
+   Color lives in the content (year ring, property series), never in the chrome. */
+:scope {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
+  --desk: #f1ede6; /* splash backdrop */
+  --side: #f6f3ee;
+  --window: #faf8f5;
+  --card: #ffffff;
+  --sheet: #ffffff; /* popovers, tooltips */
+  --raised: #fffdf9; /* inputs, active rows */
+  --accent: #0e9480;
+  --accent-text: #0b7a69;
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --on-accent: #ffffff;
+  --scrim: rgba(31, 27, 22, 0.32);
+  --text: #1f1b16;
+  --muted: #6b6258; /* secondary text */
+  --faint: #766d62; /* meta, captions, icons */
+  --line: rgba(31, 27, 22, 0.08);
+  --line-strong: rgba(31, 27, 22, 0.14);
+  --track: rgba(31, 27, 22, 0.07);
+  --fill: rgba(31, 27, 22, 0.03);
+  --fill-strong: rgba(31, 27, 22, 0.06);
+  --selected: rgba(31, 27, 22, 0.06);
+  --row-hover: rgba(31, 27, 22, 0.04);
+  --green: #11713a;
+  --orange: #9a4a08;
+  --red: #b71c1c;
+  --red-soft: rgba(198, 40, 40, 0.09);
+  --ring-off: rgba(31, 27, 22, 0.12);
+  /* late rent in charts: the red softened toward the card, still ≥3:1 */
+  --late: color-mix(in srgb, var(--red) 70%, var(--raised));
+  /* property series: one hue each, used for chips, bars and card marks */
+  --p1: #4f7fe0;
+  --p2: #0f9a82;
+  --p3: #d65f7e;
+  --p4: #b08612;
+  --p5: #2391c2;
+  --p6: #a87a52;
+  --pop-shadow: rgba(31, 27, 22, 0.12);
+  --card-shadow: rgba(31, 27, 22, 0.04);
+  --btn: #1f1b16; /* primary buttons: ink fill with light text, one per view */
+  --on-btn: #ffffff;
+  --btn-hover: #3a332b;
+  --raised-hover: #f1ece3;
+  --card-hover: #fdfbf8;
+  --on-red: #ffffff;
+  --top-light: 0 1px 2px rgba(31, 27, 22, 0.06);
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%235e554a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
+  --radius: 12px;
+  --radius-md: 10px;
+  --radius-sm: 8px;
+  --radius-xs: 6px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --titlebar: 52px;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+:scope {
+  font: 13px/20px var(--font);
+  background: var(--window);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  cursor: default;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 99px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+b {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* App chrome is not selectable; data in views stays copyable */
+.side,
+.main-header,
+button {
+  user-select: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+button:focus-visible,
+.nav-item:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.app {
+  display: flex;
+  height: 100%;
+}
+
+/* Sidebar: the deepest surface */
+.side {
+  width: 240px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  padding: 0 12px 12px;
+  background: var(--side);
+  border-right: 1px solid var(--line);
+}
+
+/* Room for the traffic lights (titleBarStyle: Overlay) */
+.titlebar {
+  height: var(--titlebar);
+  flex: none;
+}
+
+.side nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.nav-group {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--faint);
+  padding: 0 8px 4px;
+  margin-top: 20px;
+}
+
+.nav-group:first-child {
+  margin-top: 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 32px;
+  text-align: left;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--muted);
+  transition: background-color 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.nav-item:hover {
+  color: var(--text);
+}
+
+.nav-item:hover:not(.active) {
+  background: var(--fill);
+}
+
+.nav-item.active {
+  background: var(--fill-strong);
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Line icon: one size and stroke, the color of its text */
+.ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.ic svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.side > .nav-item {
+  margin-top: 8px;
+  position: relative;
+}
+
+.side > .nav-item::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: -5px;
+  height: 1px;
+  background: var(--line);
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: 0 32px 40px;
+}
+
+/* Header: 64px, title on the bottom edge, 16px to the content */
+.main-header {
+  height: 64px;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 28px;
+}
+
+/* Card: one surface step up, a hairline, no shadow */
+.card {
+  position: relative;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.empty {
+  color: var(--muted);
+}
+
+.empty .btn {
+  margin-top: 16px;
+}
+
+/* Views: toolbar, lists, forms */
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+}
+
+/* Period filter: preset menu + month grid popover */
+.period {
+  position: relative;
+  display: flex;
+  gap: 8px;
+}
+
+.period-btn {
+  height: 32px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  background: var(--raised);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  white-space: nowrap;
+}
+
+.period-btn:hover {
+  background: var(--fill-strong);
+}
+
+.period-btn[aria-expanded="true"] {
+  box-shadow:
+    inset 0 0 0 1px var(--accent),
+    0 0 0 3px var(--accent-soft);
+}
+
+.period-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  width: 248px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--sheet);
+  box-shadow: 0 0 0 1px var(--line-strong), 0 14px 34px var(--pop-shadow);
+}
+
+.period-year {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.period-year button {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  font-size: 18px;
+  line-height: 20px;
+}
+
+.period-pop p {
+  margin: 4px 0 8px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.period-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.period-grid button {
+  padding: 8px 0;
+  border-radius: var(--radius-xs);
+}
+
+.period-year button:hover,
+.period-grid button:hover {
+  background: var(--fill-strong);
+}
+
+.period-grid .in {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.period-grid .edge,
+.period-grid .edge:hover {
+  background: var(--accent-text);
+  color: var(--on-accent);
+  font-weight: 500;
+}
+
+/* Buttons: ink primary, ghost secondary; one control radius */
+.btn {
+  height: 32px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  background: var(--btn);
+  color: var(--on-btn);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.15s var(--ease);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--btn-hover);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--muted);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.btn.ghost:hover:not(:disabled) {
+  background: var(--row-hover);
+  color: var(--text);
+}
+
+/* Inside list rows a ghost button is a text action; its edge shows on hover */
+.row .btn.ghost,
+.todo .btn.ghost {
+  box-shadow: none;
+}
+
+.row .btn.ghost:hover:not(:disabled),
+.todo .btn.ghost:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+/* Second click of ConfirmButton */
+.btn.danger,
+.btn.danger:hover:not(:disabled) {
+  background: var(--red);
+  color: var(--on-red);
+}
+
+.btn.ghost.danger-text {
+  color: var(--red);
+}
+
+.btn.ghost.danger-text:hover:not(:disabled) {
+  color: var(--red);
+  background: color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.list {
+  padding: 4px 0;
+  overflow: hidden;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 20px;
+  text-align: left;
+  user-select: text;
+}
+
+.row + .row {
+  border-top: 1px solid var(--line);
+}
+
+.row:hover {
+  background: var(--row-hover);
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+/* A row with its own buttons: the main part is the edit button */
+button.grow {
+  text-align: left;
+}
+
+.grow strong,
+.grow small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.grow strong {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.grow small {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* List rows: number and status columns keep a fixed width so amounts line up like a table */
+.row > .num {
+  min-width: 128px;
+  text-align: right;
+}
+
+.row > .num.muted {
+  min-width: 176px;
+}
+
+.row > span.muted:not(.num):not(.grow) {
+  min-width: 104px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.toolbar > .num {
+  margin-left: auto;
+}
+
+/* The view's one primary action sits at the right end of the toolbar, filters on the left */
+.toolbar > .btn:not(.ghost) {
+  order: 1;
+  margin-left: auto;
+}
+
+/* Summary card on top of a list view: figures in a row, then the paid / late / open bar */
+.summary {
+  padding: 20px;
+  margin-bottom: 16px;
+  container-type: inline-size;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 16px 24px;
+}
+
+.figures span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.figures span i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+/* The squares are the split bar's legend: without the bar they go */
+.summary:not(:has(.split)) .figures span i {
+  display: none;
+}
+
+.figures b {
+  display: block;
+  margin-top: 4px;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.figures b.late {
+  color: var(--red);
+}
+
+.figures small {
+  display: block;
+  font-size: 13px;
+  color: var(--faint);
+}
+
+/* Three states, the same colors as the ring and the income bars */
+.split .paid,
+.figures i.paid {
+  background: var(--accent);
+}
+
+.split .late,
+.figures i.late {
+  background: var(--late);
+}
+
+.split .open,
+.figures i.open {
+  background: var(--ring-off);
+}
+
+.split {
+  display: flex;
+  gap: 2px;
+  height: 6px;
+  margin-top: 20px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.split i {
+  flex: 0 1 0;
+  min-width: 2px;
+}
+
+/* Month (or property) heading inside a list card */
+.group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 20px 20px 8px;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.group-head > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.group-head .num {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.group-head:first-child {
+  padding-top: 12px;
+}
+
+/* Property color mark at the start of a row */
+.mark {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--pc);
+}
+
+/* Plain status line on the right of a row: what happened or what comes next */
+.row > .state {
+  flex: none;
+  width: 176px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.row > .state.late {
+  color: var(--red);
+}
+
+.row > .state.warn {
+  color: var(--orange);
+}
+
+/* Second line under a figure or a status (Contratti: tax regime, end date and contract year) */
+.row > .num small,
+.row > .state small {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--faint);
+}
+
+/* Breakdown under a summary (Costi per categoria): name over a bar of its share of the total, share and amount right */
+.cats {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.cats h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.cats > div {
+  display: grid;
+  grid-template-columns: 1fr 64px 128px;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.cats .num {
+  text-align: right;
+}
+
+/* Two-line amount on the right of a row: the figure, its rate or base muted under it */
+.row > .amount {
+  flex: none;
+  min-width: 128px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.amount small {
+  display: block;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+/* Immobili: one card per property, its units as indented rows, figures at the foot */
+.prop-list + .prop-list {
+  margin-top: 16px;
+}
+
+.row.sub {
+  padding-left: 44px;
+}
+
+.row > .num.faint {
+  color: var(--faint);
+}
+
+.prop-foot {
+  display: flex;
+  gap: 24px;
+  padding: 12px 20px 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.prop-foot b {
+  margin-left: 4px;
+  font-weight: 500;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.form {
+  max-width: 760px;
+  padding: 20px;
+}
+
+.form h2 {
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.form > * + h2 {
+  margin-top: 32px;
+}
+
+main > .card + p.muted {
+  margin-top: 16px;
+}
+
+.form h3 {
+  font-size: 13px;
+  font-weight: 500;
+  margin: 24px 0 8px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field.wide,
+.check.wide {
+  grid-column: 1 / -1;
+}
+
+.field span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--raised);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+textarea {
+  padding: 8px 12px;
+  min-height: 72px;
+  resize: vertical;
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 4px 28px 4px 12px;
+  background:
+    var(--chevron)
+      no-repeat right 10px center / 10px 6px,
+    var(--raised);
+}
+
+option {
+  background: var(--sheet);
+  color: var(--text);
+}
+
+input[type="file"]::file-selector-button {
+  font: inherit;
+  color: var(--text);
+  margin-right: 8px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--faint);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 0;
+  box-shadow:
+    inset 0 0 0 1px var(--accent),
+    0 0 0 3px var(--accent-soft);
+}
+
+input:disabled,
+select:disabled {
+  background: var(--fill);
+  color: var(--muted);
+}
+
+input[type="checkbox"] {
+  appearance: auto;
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  padding: 0;
+  accent-color: var(--accent);
+  box-shadow: none;
+}
+
+.unit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.unit {
+  display: flex;
+  gap: 8px;
+}
+
+.unit input {
+  flex: 1;
+  max-width: 320px;
+}
+
+.actions,
+.confirm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.actions {
+  margin-top: 24px;
+}
+
+.actions .confirm,
+.actions > .danger-text,
+.actions > .danger {
+  margin-left: auto;
+}
+
+.row .confirm {
+  flex: none;
+}
+
+.note {
+  margin-top: 16px;
+  color: var(--muted);
+  display: grid;
+  gap: 8px;
+}
+
+.check {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.check input {
+  margin-top: 2px;
+  flex: none;
+}
+
+.error {
+  color: var(--red);
+  margin-top: 12px;
+}
+
+.card.error {
+  background: var(--red-soft);
+  margin-top: 0;
+}
+
+.warn-text {
+  color: var(--orange);
+}
+
+/* Dashboard */
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dash-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Period on the left, toggle and the one primary action on the right */
+.dash-head > p {
+  margin-right: auto;
+}
+
+/* The income chart is the page's one large figure */
+.chart .bars {
+  height: 240px;
+}
+
+/* Properties table next to a narrow to-do column */
+.lower {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 16px;
+}
+
+.lower > * {
+  min-width: 0;
+}
+
+/* Below 1200px the left column gets too narrow for the chart: stack everything */
+@media (max-width: 1200px) {
+  .lower {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Left column: the chart, then the properties; the to-do runs beside both */
+.stack-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ptable h2 {
+  padding: 16px 20px 0;
+}
+
+.prow {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) 96px 112px 136px 88px;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 20px;
+  text-align: left;
+}
+
+.prow > .num {
+  text-align: right;
+}
+
+.prow + button.prow {
+  border-top: 1px solid var(--line);
+}
+
+button.prow:hover {
+  background: var(--row-hover);
+}
+
+.prow.head {
+  min-height: 0;
+  padding-bottom: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.prow.head > span:nth-child(n + 3) {
+  text-align: right;
+}
+
+/* The table follows its own width, not the window: below ~720px each property
+   becomes a name line with its four figures labeled underneath */
+.ptable {
+  container-type: inline-size;
+}
+
+@container (max-width: 720px) {
+  .prow.head {
+    display: none;
+  }
+  .prow {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px 16px;
+    padding: 12px 20px;
+  }
+  .prow > .mark {
+    display: none;
+  }
+  .prow > .grow {
+    grid-column: 1 / -1;
+  }
+  .prow > .num {
+    text-align: left;
+  }
+  .prow > .num::before {
+    content: attr(data-label);
+    display: block;
+    white-space: normal;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  /* the property color moves next to the name */
+  .prow > .grow strong::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    border-radius: 2px;
+    background: var(--pc);
+  }
+}
+
+@container (max-width: 440px) {
+  .prow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.seg {
+  display: flex;
+  gap: 2px;
+}
+
+.seg button {
+  height: 28px;
+  padding: 0 16px;
+  border-radius: var(--radius-xs);
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.seg .count {
+  margin-left: 4px;
+  font-weight: 400;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.seg button:hover {
+  background: var(--row-hover);
+  color: var(--text);
+}
+
+/* Active segment: one tint, no track, edge or shadow */
+.seg .on,
+.seg .on:hover {
+  background: var(--fill-strong);
+  color: var(--text);
+}
+
+.legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 8px;
+}
+
+.legend i.paid {
+  background: var(--accent);
+}
+
+.legend i.late {
+  background: var(--late);
+}
+
+.legend i.open {
+  background: var(--track);
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+/* One surface: cells are flat, the 1px grid gap shows the hairline between them */
+.kpis > .kpi,
+.kpis > .kpi:hover {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Stat card: label, figure, what it compares to */
+.kpi {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.kpi small,
+.prop small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.kpi b {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi span {
+  color: var(--faint);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.kpi .up {
+  color: var(--green);
+}
+
+.kpi.late b,
+.kpi.below b,
+.prop b.below {
+  color: var(--red);
+}
+
+.prog {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--track);
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.prog i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.dashboard h2 {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 16px;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+/* Figures on the right of a card title */
+.dashboard h2 .meta {
+  margin-left: auto;
+  font-weight: 400;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard h2 .meta em {
+  color: var(--red);
+}
+
+/* Count next to a heading: quiet text, not a badge */
+.dashboard h2 em {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pending items grouped by kind: rents, leases, documents */
+.todo-head {
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 0 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.todo h2 + .todo-head {
+  margin-top: 0;
+}
+
+.todo-head .num {
+  font-weight: 400;
+}
+
+.todo ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.todo li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 8px;
+  margin: 0 -8px;
+  border-radius: var(--radius-sm);
+}
+
+.todo li + li {
+  box-shadow: 0 -1px 0 var(--line);
+}
+
+.todo .what {
+  flex: 1 1 140px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  text-align: left;
+}
+
+.todo li:has(.what:hover) {
+  background: var(--row-hover);
+}
+
+.todo li b {
+  font-weight: 500;
+}
+
+.todo .what b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.todo li span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* The detail line wraps instead of cutting the days or the amount */
+.todo .what span {
+  overflow-wrap: anywhere;
+}
+
+.todo .btn,
+.todo .confirm .btn.ghost {
+  font-size: 13px;
+  height: 28px;
+  padding: 0 12px;
+}
+
+.todo .btn:not(.ghost):not(.danger) {
+  background: transparent;
+  color: var(--muted);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.todo .btn:not(.ghost):not(.danger):hover {
+  background: var(--row-hover);
+  color: var(--text);
+}
+
+.todo .confirm {
+  flex: none;
+  margin-left: auto;
+}
+
+.todo .confirm input {
+  font-size: 13px;
+  min-height: 28px;
+  padding: 0 8px;
+}
+
+/* Leases and documents: one line, the date on the right */
+.todo .what.one {
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.todo .what.one em {
+  flex: none;
+  font-size: 13px;
+}
+
+.todo li > .num {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Status opens the line as a colored word (no dots) */
+.todo .what em {
+  font-style: normal;
+}
+
+.todo .what em.late {
+  color: var(--red);
+}
+
+.todo .what em.warn {
+  color: var(--orange);
+}
+
+.bars {
+  --base: 24px; /* label row under the bars: 16px + 8px gap */
+  --axis: 56px; /* gridline amounts on the left */
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 150px;
+  padding: 8px 0 0 var(--axis);
+  /* baseline at the bar bottoms */
+  background: linear-gradient(var(--line-strong), var(--line-strong)) var(--axis) calc(100% - var(--base)) / calc(100% - var(--axis)) 1px no-repeat;
+}
+
+/* Gridline at --f of the chart's top (--f = 1 is the top tick) */
+.tick {
+  position: absolute;
+  left: var(--axis);
+  right: 0;
+  bottom: calc(var(--base) + var(--f) * (100% - var(--base) - 8px));
+  border-top: 1px dashed var(--line);
+  pointer-events: none;
+}
+
+.tick span {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 0;
+  transform: translateY(-50%);
+  font-size: 11px;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bar {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  padding: 0;
+  border-radius: 4px;
+}
+
+/* Hover: the other bars step back */
+.bars:hover .bar:not(:hover) .stack > i {
+  opacity: 0.45;
+}
+
+/* Thin bars centered in a full-width slot: the whole slot stays clickable */
+.stack {
+  position: relative;
+  flex-shrink: 0;
+  width: 14px;
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.stack > i {
+  display: block;
+  height: 100%;
+  min-height: 0;
+  transition: opacity 0.15s var(--ease);
+}
+
+/* Income bars: segments share the stack by amount (flex-grow set inline) */
+.bars:not(.years) .stack > i {
+  height: auto;
+  flex: 0 1 0;
+}
+
+/* Segments of a stack touch; only the top one is rounded */
+.stack > i:last-of-type {
+  border-radius: 2px 2px 0 0;
+}
+
+/* Same three states as the ring: collected, late, still open */
+.stack > i.paid {
+  background: var(--accent);
+}
+
+.stack > i.late {
+  background: var(--late);
+}
+
+.stack > i.open {
+  background: var(--track);
+}
+
+.bar span {
+  order: -1;
+  height: 16px;
+  margin-top: 8px;
+  line-height: 16px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--faint);
+}
+
+/* Dashboard cards that open a view: a surface step on hover */
+button.card {
+  width: 100%;
+  text-align: left;
+  transition:
+    background-color 0.15s var(--ease),
+    box-shadow 0.15s var(--ease);
+}
+
+button.card:hover,
+.card.econ:hover {
+  background: var(--card-hover);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+/* Economia cards are articles (headings stay); the whole card clicks, the name button is the keyboard target */
+.card.econ {
+  cursor: pointer;
+  transition:
+    background-color 0.15s var(--ease),
+    box-shadow 0.15s var(--ease);
+}
+
+.card.econ h3 button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Bar tooltip: solid sheet popover just above the bar, shown on hover or keyboard focus */
+.tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 10;
+  min-width: 176px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--sheet);
+  color: var(--text);
+  font-size: 12px;
+  text-align: left;
+  box-shadow: 0 0 0 1px var(--line-strong), 0 10px 28px var(--pop-shadow);
+  transform: translateX(-50%);
+  translate: 0 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.16s var(--ease),
+    translate 0.16s var(--ease);
+}
+
+/* Caret pointing at the bar's center */
+.tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -5px 0 0 -5px;
+  background: var(--sheet);
+  box-shadow: 1px 1px 0 var(--line-strong);
+  transform: rotate(45deg);
+}
+
+/* Edge bars: the tooltip grows inwards, the caret stays on the bar */
+.tip-l {
+  transform: translateX(-28px);
+}
+
+.tip-l::after {
+  left: 28px;
+}
+
+.tip-r {
+  left: auto;
+  right: 50%;
+  transform: translateX(28px);
+}
+
+.tip-r::after {
+  left: auto;
+  right: 28px;
+  margin: -5px -5px 0 0;
+}
+
+.bar:hover .tip,
+.bar:focus-visible .tip {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.tip b {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.tip p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.tip p i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--pc);
+}
+
+.tip em {
+  margin-left: auto;
+  padding-left: 12px;
+  color: var(--text);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.tip-late em {
+  color: var(--red);
+}
+
+.tip-total {
+  margin-top: 8px !important;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  color: var(--text) !important;
+  font-weight: 500;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Property row: units taken, plain text in the term column */
+.occ {
+  flex: none;
+  width: 176px;
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.dashboard .sec {
+  margin: 16px 0 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.props {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.prop {
+  --pc: var(--p1);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  position: relative;
+  min-width: 0;
+}
+
+.prop-top {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.prop-top > div {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The property's own color: one square mark before its name, like the chart legend */
+.prop h3 {
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* long names wrap inside the card (the Economia name is a button) */
+.prop h3 > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.prop h3::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--pc);
+}
+
+.addr {
+  color: var(--faint);
+  font-size: 13px;
+  margin: 0 0 0 16px;
+  overflow-wrap: break-word;
+}
+
+.units {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.u {
+  font-size: 13px;
+  font-weight: 400;
+  border-radius: var(--radius-xs);
+  height: 24px;
+  line-height: 24px;
+  padding: 0 8px;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--muted);
+}
+
+.u.late {
+  color: var(--red);
+}
+
+.u.free {
+  color: var(--faint);
+}
+
+.u small {
+  margin-left: 8px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.u.late small {
+  color: inherit;
+}
+
+.prop-nums {
+  display: flex;
+  gap: 32px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.prop-nums div {
+  display: flex;
+  flex-direction: column;
+}
+
+.prop-nums b {
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 500;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1060px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* Filters wrap here: the primary action leads instead of ending alone on its own line */
+  .toolbar > .btn:not(.ghost) {
+    order: 0;
+    margin-left: 0;
+  }
+}
+
+/* Lists follow their own width: in a narrow list the fixed figure columns shrink so the name keeps its room */
+.list {
+  container-type: inline-size;
+}
+
+@container (max-width: 640px) {
+  .row > .num {
+    min-width: 96px;
+  }
+  .row > .num.muted {
+    min-width: 120px;
+  }
+  .row > .state {
+    width: 120px;
+  }
+  /* Contratti: end date and contract year stay on one line */
+  .row > .state:has(small) {
+    width: 160px;
+  }
+  .row > .grow {
+    min-width: 120px;
+  }
+  /* Report months: figures stay on the line, the bars take a full line under them */
+  .report-month {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .report-month > .report-bars {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .report-head > .grow {
+    display: none;
+  }
+  .report-month > .report-label,
+  .report-head > .report-label {
+    flex: 1;
+  }
+}
+
+/* Four figures in a narrow summary: two by two, never three plus one alone */
+@container (max-width: 560px) {
+  .card.summary .figures:has(> :nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Narrow window: the sidebar gives some room back to the content */
+@media (max-width: 900px) {
+  .side {
+    width: 200px;
+  }
+}
+
+/* Economia: property cards with purchase, payback and period figures */
+.facts-group h4 {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--faint);
+  margin-bottom: 8px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.facts .total {
+  color: var(--text);
+  font-weight: 500;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+
+.facts .below {
+  color: var(--red);
+}
+
+.facts-line {
+  font-size: 13px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.facts-line + .prog,
+.prog + .facts-line {
+  margin: 8px 0;
+}
+
+.econ .prog i {
+  background: var(--pc);
+}
+
+.bar.on span,
+.bar.now span {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Net per year: the selected year leads */
+.bars.years:has(.on) .bar:not(.on) .stack > i {
+  opacity: 0.35;
+}
+
+/* Few years: keep bars bar-shaped instead of spanning the card */
+/* Years fill the card width; the cap keeps two or three years from turning into slabs */
+.bars.years .bar {
+  max-width: 120px;
+}
+
+.dashboard > .toolbar {
+  margin-bottom: 0;
+}
+
+/* Reports: indicators under the totals, month rows with collected vs costs+taxes on one scale */
+.summary .figures:has(+ .figures),
+.summary .figures + .figures {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.summary .figures + .figures {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.dashboard > .summary:has(.figures + .figures) {
+  margin-bottom: 0;
+}
+
+.summary .link {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--accent-text);
+}
+
+.summary .link:hover {
+  text-decoration: underline;
+}
+
+.report .list {
+  padding: 0;
+}
+
+.report .row {
+  padding-inline: 0;
+}
+
+.report .row > .grow {
+  min-width: 96px;
+}
+
+/* Same rhythm as the other lists; number columns give way only in a narrow window */
+.report .row > .num {
+  flex: 0 1 112px;
+  min-width: 64px;
+}
+
+.report .row > .num.sub {
+  color: var(--muted);
+}
+
+.report .row > .num.below {
+  color: var(--red);
+}
+
+.report-head,
+.report-head:hover {
+  min-height: 40px;
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+}
+
+.report-label {
+  flex: none;
+  width: 80px;
+}
+
+.report-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 96px;
+  font-weight: 500;
+}
+
+.report-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.report-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.report-bars i {
+  height: 6px;
+  width: calc(var(--w) * 100%);
+  border-radius: 3px;
+}
+
+.report-key {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.report-key i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.report-key i:not(:first-child) {
+  margin-left: 8px;
+}
+
+.report-bars .paid,
+.report-key .paid {
+  background: var(--accent);
+}
+
+/* Costs and taxes stay neutral: red means late everywhere else */
+.report-bars .out,
+.report-key .out {
+  background: var(--faint);
+}
+
+}

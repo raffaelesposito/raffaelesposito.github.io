@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polisher — Raffaele Sposito</title>
+<script src="progetto.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="progetto.css">
+<link rel="stylesheet" href="polisher-ui.css">
+<style>
+/* v2: one sentence, the real Polisher screens (its own CSS, sample data), the decision above each step. */
+.hero{padding-bottom:40px}
+.hero .meta{grid-column:1/-1;margin-top:28px;font-size:14px;color:var(--muted)}
+
+/* step bar */
+.steps{grid-column:1/-1;display:flex;gap:4px;list-style:none;padding:0;font-size:13px}
+.steps li{flex:1;display:flex}
+.steps button{flex:1;font:inherit;color:var(--muted);background:none;border:0;border-bottom:1px solid var(--line);padding:6px 14px 8px 0;cursor:pointer;text-align:left;transition:color .15s,border-color .15s}
+.steps button b{font:400 12px var(--mono);margin-right:8px}
+.steps button:hover{color:var(--soft)}
+.steps button[aria-current=step]{color:var(--ink);border-color:var(--ink)}
+.steps button:disabled{cursor:default}
+
+/* the decision for the current step, in the home's row grammar */
+.why{grid-column:1/-1;padding:22px 0 24px;min-height:112px;transition:opacity .2s}
+.why.swap{opacity:0}
+.why .n{grid-column:1/2;font:400 13px var(--mono);color:var(--muted);padding-top:4px}
+.why h2{grid-column:2/6;font:500 19px/1.35 var(--sans);letter-spacing:-.01em}
+.why p{grid-column:7/13;color:var(--soft);max-width:38em}
+
+/* the window: Polisher's own CSS lives in polisher-ui.css, scoped to .win */
+.win{grid-column:1/-1;position:relative;height:744px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #2a2d31,0 24px 48px rgba(0,0,0,.45);text-align:left}
+.win .app{height:100%}
+.win .titlebar{position:relative}
+.win .titlebar::before{content:"";position:absolute;top:20px;left:8px;width:52px;height:12px;background:radial-gradient(circle 6px,#ff5f57 5.5px,transparent 6px) 0 0/12px 12px no-repeat,radial-gradient(circle 6px,#febc2e 5.5px,transparent 6px) 20px 0/12px 12px no-repeat,radial-gradient(circle 6px,#28c840 5.5px,transparent 6px) 40px 0/12px 12px no-repeat}
+.win .nav-item:disabled{opacity:.4;cursor:default}
+.win .button-icon{width:15px;height:15px}/* from the app's scan.css */
+.win .overview-card:disabled{cursor:default}
+.win .overview-card:disabled:hover{background:var(--card)}
+.win .sheet-backdrop{position:absolute;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.win .sheet-backdrop.on{opacity:1;visibility:visible}
+.win .sheet{max-height:100%;transform:translateY(-8px);transition:transform .25s var(--ease)}
+.win .sheet-backdrop.on .sheet{transform:none}
+.win .cleanup-row.locked{cursor:not-allowed}
+.win .cleanup-row.locked .lock{width:16px;height:16px;color:var(--tertiary);flex-shrink:0}
+.win .cleanup-row.locked .truncate:first-child{color:var(--secondary)}
+
+.hint{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--soft);margin-top:12px;min-height:21px}
+.hint span{transition:opacity .3s}
+.hint span.gone{opacity:0}
+.hint button{font:inherit;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+.hint button:hover{color:var(--soft)}
+.mnote{display:none;grid-column:1/-1;font-size:13px;color:var(--muted);margin-top:8px}
+
+.agents{border-top:1px solid var(--line);margin-top:64px;padding:22px 0}
+.agents .n{grid-column:1/2;font:400 13px var(--mono);color:var(--muted);padding-top:4px}
+.agents h2{grid-column:2/6;font:500 19px/1.35 var(--sans);letter-spacing:-.01em}
+.agents p{grid-column:7/13;color:var(--soft);max-width:38em}
+.nums{grid-column:2/-1;margin:40px 0 8px}
+
+@media (max-width:1279px){.win .overview-grid{grid-template-columns:repeat(3,1fr)}.win .content{padding-bottom:16px}}
+@media (max-width:1080px){.win .sidebar{display:none}}
+@media (max-width:820px){
+  .steps button{padding-right:6px}.steps button b{display:block;margin:0 0 2px}
+  .why{min-height:0}.why .n,.why h2,.why p{grid-column:1/-1}.why .n{padding-bottom:6px}.why h2{margin-bottom:6px}
+  .win{height:640px}
+  .win .main-header{height:52px;padding:0 16px 10px}.win .content{padding:12px 16px}
+  .win .overview-hero{padding:16px}.win .overview-hero .button{display:none}
+  .win .overview-grid{grid-template-columns:1fr 1fr;margin-top:12px}.win .action-bar p{white-space:nowrap}.mnote{display:block}
+  .win .sheet-backdrop{padding:16px 12px}
+  .win .sheet-item>.nowrap:not(.sheet-size){display:none}
+  .nums{grid-column:1/-1}.agents h2,.agents p{grid-column:1/-1}.agents .n{grid-column:1/-1;padding-bottom:6px}.agents h2{margin-bottom:6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="bar"><a class="me" href="index.en.html">Raffaele Sposito</a>
+    <ul><li><a class="u" href="index.en.html#progetti">Projects</a></li><li><a class="u" href="metodo.en.html">Method</a></li><li><a class="u" href="chi-sono.en.html">About</a></li><li><a class="u" href="polisher2.html" lang="it" hreflang="it">IT</a></li></ul>
+  </nav>
+
+  <header class="hero g">
+    <p class="role" data-enter><a class="u" href="index.en.html#progetti">Projects</a> / 02</p>
+    <h1 data-enter="2">Polisher</h1>
+    <p class="intro" data-enter="3">A Mac app that frees up disk space without the fear of deleting the wrong thing.</p>
+    <p class="meta" data-enter="3">Personal Mac app · Finished, not released · 2026</p>
+  </header>
+
+  <main>
+    <section class="g" aria-label="Try Polisher">
+      <ol class="steps">
+        <li><button type="button" data-go="overview"><b>1</b>Overview</button></li>
+        <li><button type="button" data-go="cleanup"><b>2</b>Cleanup</button></li>
+        <li><button type="button" data-go="preview"><b>3</b>Preview</button></li>
+        <li><button type="button" data-go="history"><b>4</b>History</button></li>
+      </ol>
+      <div class="why g" id="why" aria-live="polite"></div>
+      <div class="win" id="win">
+        <div class="app">
+          <nav class="sidebar" aria-label="Polisher" id="side"></nav>
+          <main class="main"><header class="main-header"><h1 id="title"></h1></header><div class="content" id="content"></div></main>
+        </div>
+        <div class="sheet-backdrop" id="backdrop"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="trash-sheet-title" tabindex="-1"></div></div>
+      </div>
+      <p class="hint"><span id="hint"></span><button type="button" id="reset">Start over</button></p>
+      <p class="mnote">On mobile the demo is trimmed. On desktop you see every tab, plus the files that need a check.</p>
+    </section>
+
+    <div class="agents g"><span class="n">→</span><h2>The project's agents</h2><p>A native engineer for file operations, and a security officer who reviews every change that moves or restores files. I set the plan and priorities, and approve each fix after trying it in the app.</p></div>
+
+    <div class="g"><div class="nums"><div><b>8</b>days</div><div><b>441</b>commits</div><div><b>~200</b>file tests</div><div><b>0</b>files deleted for good</div></div></div>
+
+    <a class="next" href="leasey2.en.html"><span class="n">03</span><b>Leasey</b><span class="t">Next project · Personal Mac app</span></a>
+  </main>
+
+  <footer><span>Polisher screens with its own CSS, original text and sample data.</span>
+    <ul><li><a class="u" href="https://www.linkedin.com/in/raffaelesposito99/">LinkedIn</a></li><li><a class="u" href="mailto:raffaele.sposito@outlook.com">Email</a></li></ul>
+  </footer>
+</div>
+<script>
+// Icons, copy and sample data from ../Polisher/src (components/Icon.tsx, i18n/it.ts, api/mockApps.ts). Sizes in MB.
+const P={overview:"M10.5 5a8 8 0 108 8h-8zM13.5 3a8 8 0 018 8h-8z",scan:"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm9 16-4-4",space:"M4 4h9v9H4zM15 4h5v5h-5zM15 11h5v9h-5zM4 15h9v5H4z",
+  largeOld:"M11.5 21h-7V3h8l4 4v3M12.5 3v4h4M15.5 13a4 4 0 100 8 4 4 0 000-8zM15.5 15v2l1.5 1",duplicates:"M8 8h10v12H8zM6 16H4V4h10v2",apps:"M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z",
+  cleanup:"M20 3l-7.5 7.5M9.5 9.5l5 5M9.5 9.5C6 11 4.5 14 4 20c6-.5 9-2 10.5-5.5M8 20l2.5-4M4.5 15.5L8 14",history:"M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4M12 8v4l3 2",settings:"M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4",
+  folder:"M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z",documents:"M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7",clock:"M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2",
+  warning:"M12 4 2.5 20h19L12 4Zm0 6v4m0 3v.5",check:"M5 12.5l4.5 4.5L19 7",chevron:"M9 6l6 6-6 6",lock:"M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z",trash:"M5 7h14M10 4h4M7 7l1 13h8l1-13",undo:"M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"};
+const ic=(n,c='')=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const NAV=[['Analyse',[['overview','Overview'],['scan','Scan'],['space','Space'],['largeOld','Large & Old']]],['Clean',[['duplicates','Duplicates'],['apps','Apps'],['cleanup','Cleanup']]],['Keep track',[['history','History']]]];
+const LIVE=['overview','cleanup','history'];
+const CATS={caches:['Caches',"Temporary files that apps recreate. An app may load more slowly the first time."],
+  leftovers:['Leftovers from uninstalled apps',"Data from apps Polisher can't find on this Mac. An app installed elsewhere may still need it: check before ticking."]};
+const L='~/Library/';
+// Mobile trims the demo data so the window never scrolls inside (rule for all guided pages).
+// shortcut: read once at load, crossing 820px needs a reload.
+const M=matchMedia('(max-width:820px)').matches;
+const ITEMS=[
+  ['caches','com.spotify.client',L+'Caches',1240],['caches','Homebrew',L+'Caches',860],['caches','com.microsoft.VSCode.ShipIt',L+'Caches',310],
+  ['leftovers','com.example.removed',L+'Application Support',640],['leftovers','com.oldvendor.notes',L+'Containers',180],['leftovers','com.apple.mail',L+'Containers',3400,0,1],
+].filter(([c])=>!M||c==='caches').map(([c,n,p,mb,file,lock],id)=>({id,c,n,p,mb,file,lock}));
+const DISK={total:494000,used:319000,others:27000}, DEFAULT=[0,1,2];
+const WHY={
+  overview:['01','Understand first, then clean',"The Overview shows where your space goes. Polisher touches nothing until you choose."],
+  cleanup:['02','A running total, always in view',"Each tick updates how much space you free. Only caches start ticked, since apps recreate them on their own."],
+  risk:['02',"Warn, don't block","Polisher can't find the app that uses this data, which may still be needed. It flags it, but you decide."],
+  lock:['02','Some things stay untouched',"Mail, Keychain, Messages: the Library's vital data is protected. No tick unlocks it."],
+  none:['02','Nothing chosen, nothing to do',"The button stays off until you pick something. Better one action fewer than a click for nothing."],
+  preview:['03',"Preview first, then act","No \"clean everything\" button. You see what moves and how much space you free; each item is rechecked a moment before."],
+  done:['03','The Trash, never deletion',"Files go to the Trash, they don't vanish. Put them back with one click, now or days later."],
+  history:['04','Everything can be undone',"Every operation stays in History. Undo it even days later, until the Trash is emptied."],
+};
+const $=id=>document.getElementById(id), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,reduced?0:ms));
+const nf=(n,d=0)=>n.toLocaleString('en-GB',{maximumFractionDigits:d});
+const fmt=mb=>mb>=1000?nf(mb/1000,mb>=100000?0:1)+' GB':mb>=1?nf(mb)+' MB':nf(mb*1000)+' kB';
+const el=n=>n===1?'1 item':n+' items';
+const now=()=>new Date().toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+
+// One state drives the window, the step bar, the decision text and the hint.
+let S;
+function reset(){S={view:'overview',sheet:null,sel:new Set(DEFAULT),trashed:new Set(),ops:[],note:null,learned:S?.learned||false,busy:false};render()}
+const sel=()=>[...S.sel].map(i=>ITEMS[i]);
+const sum=a=>a.reduce((t,i)=>t+i.mb,0);
+const movedMb=()=>sum(ITEMS.filter(i=>S.trashed.has(i.id)));
+
+function render(){
+  const step=S.sheet?'preview':S.view;
+  document.querySelectorAll('.steps button').forEach(b=>{b.dataset.go===step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');b.disabled=S.busy});
+  $('side').innerHTML='<div class="titlebar"></div>'+NAV.map(([g,items])=>`<div class="nav"><div class="nav-group">${g}</div>${items.map(([id,name])=>
+    `<button type="button" class="nav-item ${id===S.view?'active':''}" ${id===S.view?'aria-current="page"':''} ${LIVE.includes(id)?`data-go="${id}"`:'disabled'}><span class="nav-tile">${ic(id)}</span>${name}</button>`).join('')}</div>`).join('')+
+    `<div class="nav-spacer"></div><div class="nav"><button type="button" class="nav-item" disabled><span class="nav-tile">${ic('settings')}</span>Settings</button></div>`;
+  $('title').textContent={overview:'Overview',cleanup:'Cleanup',history:'History'}[S.view];
+  $('content').innerHTML=S.view==='overview'?overview():S.view==='cleanup'?cleanup():history();
+  $('win').querySelector('.app').inert=!!S.sheet;
+  sheet();why();hint();
+}
+
+function card(icon,title,value,text,go){
+  return `<button type="button" class="overview-card" ${go?`data-go="${go}"`:'disabled'}><span class="overview-card-icon">${ic(icon)}</span><span class="overview-card-title">${title}</span><span class="overview-card-value">${value}</span><span class="overview-card-text">${text}</span><span class="overview-card-go">${go?'Open':''}${ic('chevron')}</span></button>`;
+}
+function overview(){
+  const used=DISK.used-movedMb(), share=used/DISK.total, r=64, len=2*Math.PI*r;
+  const free=sum(ITEMS.filter(i=>!i.lock&&!S.trashed.has(i.id)));
+  return `<div class="overview"><section class="overview-hero">
+  <svg class="disk-ring" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="${r}" class="disk-ring-track"/><circle cx="80" cy="80" r="${r}" class="disk-ring-value" stroke-dasharray="${share*len} ${len}" transform="rotate(-90 80 80)"/>
+  <text x="80" y="88" text-anchor="middle" class="disk-ring-share">${Math.round(share*100)}%</text><text x="80" y="108" text-anchor="middle" class="disk-ring-label">Used</text></svg>
+  <div class="grow"><div class="overview-hero-label">Macintosh HD</div><div class="overview-hero-value">${fmt(used)} used of ${fmt(DISK.total)}</div>
+  <div class="muted">${fmt(DISK.total-used-DISK.others)} free · ${fmt(DISK.others)} used by macOS and other volumes · Last scan: today</div></div>
+  <button type="button" class="button large primary" disabled>New scan</button></section>
+  <div class="overview-grid">
+  ${card('space','Space','18.8 GB','Space used by folder')}${M?'':card('largeOld','Large files','98.6 GB','55 files · Over 500 MB')+
+  card('clock','Not used in a while','139 GB','80 files · Not opened in 365 days')+card('duplicates','Duplicates','—','Not searched yet')+
+  card('folder','To tidy up','9','6 empty folders · 3 broken links')}${card('cleanup','Cleanup',fmt(free),'Caches, logs and leftovers of removed apps','cleanup')}
+  </div></div>`;
+}
+function cleanup(){
+  const cats=Object.keys(CATS).map(c=>[c,ITEMS.filter(i=>i.c===c&&!S.trashed.has(i.id))]).filter(([,a])=>a.length);
+  const s=sel();
+  return `<div class="cleanup-view"><div class="cleanup-intro"><p class="grow small muted">Caches, logs, old installers and data from apps no longer installed. Apps recreate caches and logs when needed. Items go to the Trash: space is freed when you empty it.</p></div>`+
+  (cats.length?cats.map(([c,a])=>{
+    const free=a.filter(i=>!i.lock), all=free.length&&free.every(i=>S.sel.has(i.id)), some=free.some(i=>S.sel.has(i.id));
+    return `<section><h2 class="section-title cleanup-title"><label class="cleanup-all"><input type="checkbox" data-cat="${c}" ${all?'checked':''} ${!all&&some?'data-mixed':''} aria-label="Select all in ${CATS[c][0]}"><span class="grow">${CATS[c][0]}</span></label><span class="small muted nowrap">${fmt(sum(free))}</span></h2>
+    <p class="small cleanup-hint ${c==='leftovers'?'warning':'muted'}">${CATS[c][1]}</p><div class="group">${a.map(row).join('')}</div></section>`}).join('')
+  :'<p class="muted">Nothing to clean: caches, logs and leftovers are empty.</p>')+
+  `<div class="action-bar sticky"><p class="grow small muted" aria-live="polite">${s.length?`${s.length} selected · ${fmt(sum(s))}`:'Nothing selected'}</p><button type="button" class="button primary" id="move" ${s.length?'':'disabled'}>${ic('trash','button-icon')}Move to Trash</button></div></div>`;
+}
+function row(i){
+  const text=`<span class="grow cleanup-text"><span class="truncate">${i.n}</span><span class="small muted truncate">${i.p}</span>`;
+  if(i.lock)return `<div class="group-row cleanup-row locked" data-lock role="button" tabindex="0" aria-disabled="true">${ic('lock','lock')}${ic('folder','cleanup-icon')}${text}<span class="small muted">Protected: vital Library data.</span></span><span class="small nowrap cleanup-size">${fmt(i.mb)}</span></div>`;
+  return `<label class="group-row cleanup-row"><input type="checkbox" data-id="${i.id}" ${S.sel.has(i.id)?'checked':''} aria-label="Select ${i.p}/${i.n}">${ic(i.file?'documents':'folder','cleanup-icon')}${text}${i.c==='leftovers'?'<span class="small cleanup-row-warning">No app found for this data: check it before moving.</span>':''}</span><span class="small nowrap cleanup-size">${fmt(i.mb)}</span></label>`;
+}
+function history(){
+  if(!S.ops.length)return `<div class="placeholder">${ic('history')}<p>Polisher's operations appear here, and you can undo them.</p></div>`;
+  return `<div class="history"><ul class="history-list">${S.ops.slice().reverse().map(o=>`<li class="group history-op"><div class="group-row"><div class="grow">
+  <p><span class="history-source">Cleanup</span><span class="muted small"> · ${o.time}</span></p>
+  <p class="small muted">${o.undone?`Undone · ${o.ids.length===1?'1 item':o.ids.length+' items'} put back`:`Completed · ${el(o.ids.length)} in the Trash · ${fmt(sum(o.ids.map(i=>ITEMS[i])))}`}</p></div>
+  ${o.undone?'':`<button type="button" class="button" data-undo="${o.k}">${ic('undo','button-icon')}Put everything back</button>`}</div></li>`).join('')}</ul></div>`;
+}
+
+function sheet(){
+  const bd=$('backdrop');bd.classList.toggle('on',!!S.sheet);
+  if(!S.sheet)return;
+  const op=S.ops.at(-1), items=S.sheet==='preview'?sel():op.ids.map(i=>ITEMS[i]), risky=items.filter(i=>i.c==='leftovers').length;
+  const status=i=>S.sheet==='preview'?'ready':op.undone?'restored':S.trashed.has(i.id)?'trashed':'ready';
+  const label={ready:'Ready',trashed:'In the Trash',restored:'Put back'};
+  const title={preview:'Preview',running:'Moving to Trash…',result:'Done'}[S.sheet];
+  let summary='';
+  if(S.sheet==='preview')summary=`<p class="sheet-headline">${el(items.length)} to move to the Trash · ${fmt(sum(items))} freed</p><p class="small muted">${risky?`${el(risky)} with a warning`:''}</p>`;
+  if(S.sheet==='running')summary=`<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="${items.length}" aria-valuenow="${op.moved}"><div class="progress-fill" style="width:${op.moved/items.length*100}%"></div></div><p class="small muted">${op.moved} of ${items.length} items · ${fmt(sum(items.slice(0,op.moved)))}</p>`;
+  if(S.sheet==='result')summary=`<p class="sheet-headline">${op.undone?"Everything is back in place.":`${el(items.length)} in the Trash · ${fmt(sum(items))} freed`}</p>${op.undone?'':'<p class="small muted">Folder sizes in Space will update after the next scan.</p>'}`;
+  $('sheet').innerHTML=`<h2 id="trash-sheet-title" class="sheet-title">${title}</h2><div class="sheet-summary">${summary}</div>
+  <ul class="sheet-items">${items.map(i=>{const st=status(i),w=st==='ready'&&i.c==='leftovers';return `<li class="sheet-item status-${st}">${ic(w?'warning':'check','sheet-item-icon')}<div class="grow"><p class="truncate">${i.n} <span class="muted small">${i.p}</span></p>${w?`<p class="small sheet-warning">Polisher can't find the app that uses this data: check it before moving.</p>`:''}</div><span class="small muted nowrap">${label[st]}</span><span class="small nowrap sheet-size">${fmt(i.mb)}</span></li>`}).join('')}</ul>
+  ${S.sheet==='preview'?'<p class="small muted">Each item is rechecked a moment before it moves. You can put it back from the Trash, here or in History.</p>':''}
+  <div class="sheet-actions">${S.sheet==='preview'?`<button type="button" class="button" id="cancel">Cancel</button><button type="button" class="button danger" id="go">Move ${el(items.length)} to Trash</button>`:
+    S.sheet==='result'?`${op.undone?'':`<button type="button" class="button" id="undo">${ic('undo','button-icon')}Put everything back</button>`}<button type="button" class="button primary" id="fine">Done</button>`:''}</div>`;
+  if(S.sheet!=='running')($('sheet').querySelector('.button.primary,.button.danger')||$('sheet')).focus();
+}
+
+let shown='';
+function why(){
+  const k=S.note||(S.sheet==='result'?'done':S.sheet?'preview':S.view);
+  if(k===shown)return;
+  const first=!shown;shown=k;
+  const [n,h,p]=WHY[k], box=$('why');
+  box.classList.add('swap');
+  setTimeout(()=>{box.innerHTML=`<span class="n">${n} / 04</span><h2>${h}</h2><p>${p}</p>`;box.classList.remove('swap')},reduced||first?0:160);
+}
+function hint(){
+  const op=S.ops.at(-1);
+  const t=S.sheet==='preview'?'Confirm to move to the Trash.':S.sheet==='result'?(op.undone?'Done takes you to History: the operation stays, undone.':'Try putting everything back, or Done: on to History.'):S.sheet?'':
+    S.view==='overview'?(op&&!op.undone?'Used space went down: now undo from History.':'Open the Cleanup tab.'):S.view==='cleanup'?'Change the ticks, then move to the Trash.':op&&!op.undone?'Put it back, then look at the Overview.':'Back to the Overview: space is as before.';
+  const h=$('hint');h.textContent=t;h.classList.toggle('gone',S.learned&&!S.sheet);
+}
+
+async function move(){
+  const ids=[...S.sel], op={k:Date.now(),ids,moved:0,undone:false,time:now()};
+  S.ops.push(op);S.sheet='running';S.busy=true;render();
+  while(op.moved<ids.length){await wait(180);S.trashed.add(ids[op.moved]);op.moved++;sheet()}
+  await wait(200);S.sel.clear();S.sheet='result';S.busy=false;render();
+}
+function undo(op){op.undone=true;op.ids.forEach(id=>{S.trashed.delete(id);S.sel.add(id)});S.learned=true;S.note=null;render()}
+function close(){S.sheet=null;render()}
+
+// Delegated events: re-rendered markup needs no rebinding.
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-lock]');if(!t||S.busy)return;
+  if(t.id==='reset')return reset();
+  if(t.dataset.lock!==undefined){S.note='lock';return why()}
+  const go=t.dataset.go;
+  if(go){S.note=null;
+    if(go==='preview'){S.view='cleanup';S.sel.size?S.sheet='preview':S.note='none'}
+    else{S.view=go;S.sheet=null}
+    return render()}
+  if(t.id==='move'){S.sheet='preview';S.note=null;render()}
+  if(t.id==='cancel')close();
+  if(t.id==='fine'){S.view='history';close()} // the guided path goes on to step 4
+  if(t.id==='go')move();
+  if(t.id==='undo')undo(S.ops.at(-1));
+  if(t.dataset.undo)undo(S.ops.find(o=>o.k==t.dataset.undo));
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&S.sheet==='preview')close();
+  if(e.key==='Escape'&&S.sheet==='result'){S.view='history';close()}
+  if((e.key==='Enter'||e.key===' ')&&e.target.dataset?.lock!==undefined){e.preventDefault();S.note='lock';why()}
+});
+$('content').addEventListener('change',e=>{
+  const t=e.target, id=t.dataset.id, cat=t.dataset.cat;
+  if(id!==undefined)t.checked?S.sel.add(+id):S.sel.delete(+id);
+  if(cat)ITEMS.filter(i=>i.c===cat&&!i.lock&&!S.trashed.has(i.id)).forEach(i=>t.checked?S.sel.add(i.id):S.sel.delete(i.id));
+  const risky=t.checked&&(id!==undefined?ITEMS[id].c:cat)==='leftovers';
+  S.note=!S.sel.size?'none':risky?'risk':null;
+  const key=id!==undefined?`[data-id="${id}"]`:`[data-cat="${cat}"]`, top=$('content').scrollTop;
+  render();$('content').scrollTop=top;$('content').querySelector(key)?.focus();
+});
+// Group checkboxes that are partly ticked show the dash, like the app
+new MutationObserver(()=>document.querySelectorAll('[data-mixed]').forEach(c=>c.indeterminate=true)).observe($('content'),{childList:true});
+reset();
+</script>
+</body>
+</html>

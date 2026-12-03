@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leasey — Raffaele Sposito</title>
+<script src="progetto.js"></script>
+<script src="leasey-screens.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap">
+<style>
+/* The site's CSS goes in a layer, so Leasey's own (unlayered) CSS always wins inside the window;
+   the reset layer undoes the site's rules there (.facts, .seg, .bar, .u share names with Leasey's classes). */
+@layer site, reset;
+@import url("progetto.css") layer(site);
+@layer reset{.win :not(svg *){all:revert}} /* svg children keep their presentation attributes (d, points): revert would drop them */
+</style>
+<link rel="stylesheet" href="leasey-ui.css">
+<style>
+/* v2: one sentence, the real Leasey screens (its own CSS, sample data), the decision above each step. */
+.hero{padding-bottom:40px}
+.hero .meta{grid-column:1/-1;margin-top:28px;font-size:14px;color:var(--muted)}
+
+/* step bar */
+.steps{grid-column:1/-1;display:flex;gap:4px;list-style:none;padding:0;font-size:13px}
+.steps li{flex:1;display:flex}
+.steps button{flex:1;font:inherit;color:var(--muted);background:none;border:0;border-bottom:1px solid var(--line);padding:6px 14px 8px 0;cursor:pointer;text-align:left;transition:color .15s,border-color .15s}
+.steps button b{font:400 12px var(--mono);margin-right:8px}
+.steps button:hover{color:var(--soft)}
+.steps button[aria-current=step]{color:var(--ink);border-color:var(--ink)}
+
+/* the decision for the current step, in the home's row grammar */
+.why{grid-column:1/-1;padding:22px 0 24px;min-height:112px;transition:opacity .2s}
+.why.swap{opacity:0}
+.why .n{grid-column:1/2;font:400 13px var(--mono);color:var(--muted);padding-top:4px}
+.why h2{grid-column:2/6;font:500 19px/1.35 var(--sans);letter-spacing:-.01em}
+.why p{grid-column:7/13;color:var(--soft);max-width:38em}
+
+/* the window: Leasey's own CSS lives in leasey-ui.css, scoped to .win */
+.win{grid-column:1/-1;position:relative;height:744px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #2a2d31,0 24px 48px rgba(0,0,0,.45);text-align:left}
+.win .titlebar{position:relative}
+.win .titlebar::before{content:"";position:absolute;top:20px;left:16px;width:52px;height:12px;background:radial-gradient(circle 6px,#ff5f57 5.5px,transparent 6px) 0 0/12px 12px no-repeat,radial-gradient(circle 6px,#febc2e 5.5px,transparent 6px) 20px 0/12px 12px no-repeat,radial-gradient(circle 6px,#28c840 5.5px,transparent 6px) 40px 0/12px 12px no-repeat}
+.win main{overflow:hidden;padding-bottom:24px}
+.win :is(button,select,input):disabled{cursor:default}
+.win .nav-item:disabled{opacity:.4}
+.win .card.kpi:disabled:hover{background:var(--card)}
+/* Demo trims (rule: no inner scroll): the Dashboard's property table; in Economia the year chart, the footnote,
+   and each property's purchase and payback figures. What the steps change stays. */
+.win .ptable,.win .dashboard>.card:has(.bars.years),.win .dashboard>p.muted:last-child,
+.win .prop.econ>.prop-top+.facts-group,.win .prop.econ>.facts-group:has(>.prog){display:none}
+.win .changed{animation:lit 1.6s var(--ease)}
+@keyframes lit{from{background:var(--accent-soft)}}
+
+.hint{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--soft);margin-top:12px;min-height:21px}
+.hint button{font:inherit;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+.hint button:hover{color:var(--soft)}
+.mnote{display:none;grid-column:1/-1;font-size:13px;color:var(--muted);margin-top:8px}
+
+.agents{border-top:1px solid var(--line);margin-top:64px;padding:22px 0}
+.agents .n{grid-column:1/2;font:400 13px var(--mono);color:var(--muted);padding-top:4px}
+.agents h2{grid-column:2/6;font:500 19px/1.35 var(--sans);letter-spacing:-.01em}
+.agents p{grid-column:7/13;color:var(--soft);max-width:38em}
+.nums{grid-column:2/-1;margin:40px 0 8px}
+
+/* Leasey stacks the Dashboard and halves the KPI row below 1200/1060px of screen: the window keeps the desktop layout down to 821px */
+@media (min-width:821px){.win .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:821px) and (max-width:1200px){.win .lower{grid-template-columns:minmax(0,1fr) 280px}
+  .win .dashboard:has(.props)>.kpis{grid-template-columns:1fr 1fr}.win .dashboard:has(.props)>.kpis>:nth-child(n+3){display:none}}
+@media (max-width:1080px){.win .side{display:none}}
+@media (max-width:820px){
+  .steps button{padding-right:6px}.steps button b{display:block;margin:0 0 2px}
+  .why{min-height:0}.why .n,.why h2,.why p{grid-column:1/-1}.why .n{padding-bottom:6px}.why h2{margin-bottom:6px}
+  .win{height:640px}
+  .win main{padding:0 16px 16px}.win .main-header{height:52px;margin-bottom:12px}
+  /* mobile trims: filters (off in the demo anyway), the Incassi chart, all KPIs but the first; Economia keeps the property cards; Tasse drops the average rate */
+  .win .toolbar,.win .dashboard>.card.chart,.win .lower .card.chart,.win .kpis>.kpi:not(:first-child),.win .prop-nums,
+  .win .dashboard:has(.props)>.kpis,.win .prop.econ .units,
+  .win .summary .figures:has(>:nth-child(3):last-child)>:nth-child(3){display:none}
+  .mnote{display:block}
+  /* Incassi: no summary (the Dashboard KPI shows the change); rows put the name on its own line, the rest under it */
+  .win main>.card.summary:has(+.card.list .row>.state){display:none}
+  .win .row:has(>.state){flex-wrap:wrap;row-gap:6px}.win .row:has(>.state)>.grow{flex:1 0 calc(100% - 24px)}
+  .win .row:has(>.state)>.state{margin-left:auto}.win .row .confirm{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:8px}
+  .win .todo .confirm{flex:1 1 100%;flex-wrap:wrap}.win .row>.amount{flex:0 1 auto;min-width:0;white-space:normal}
+  .win .list:has(.amount)>.group-head{display:none}/* Tasse: one regime, the summary already gives the total */
+  .nums{grid-column:1/-1}.agents h2,.agents p{grid-column:1/-1}.agents .n{grid-column:1/-1;padding-bottom:6px}.agents h2{margin-bottom:6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="bar"><a class="me" href="index.html">Raffaele Sposito</a>
+    <ul><li><a class="u" href="index.html#progetti">Progetti</a></li><li><a class="u" href="metodo.html">Metodo</a></li><li><a class="u" href="chi-sono.html">Chi sono</a></li><li><a class="u" href="leasey2.en.html" lang="en" hreflang="en">EN</a></li></ul>
+  </nav>
+
+  <header class="hero g">
+    <p class="role" data-enter><a class="u" href="index.html#progetti">Progetti</a> / 03</p>
+    <h1 data-enter="2">Leasey</h1>
+    <p class="intro" data-enter="3">Un'app per Mac per chi affitta qualche appartamento: contratti, affitti, costi e tasse, leggibili a colpo d'occhio.</p>
+    <p class="meta" data-enter="3">App personale per Mac · Finita, non pubblicata · 2026</p>
+  </header>
+
+  <main>
+    <section class="g" aria-label="Prova Leasey">
+      <ol class="steps">
+        <li><button type="button" data-go="dashboard"><b>1</b>Dashboard</button></li>
+        <li><button type="button" data-go="rents"><b>2</b>Incassi</button></li>
+        <li><button type="button" data-go="economy"><b>3</b>Economia</button></li>
+        <li><button type="button" data-go="taxes"><b>4</b>Tasse</button></li>
+      </ol>
+      <div class="why g" id="why" aria-live="polite"></div>
+      <div class="win" id="win"><div class="app"><aside class="side" id="side"></aside><main id="screen"></main></div></div>
+      <p class="hint"><span id="hint"></span><button type="button" id="reset">Ricomincia</button></p>
+      <p class="mnote">Su telefono la demo è ridotta. Da computer vedi anche il grafico degli incassi, tutti gli indicatori e i filtri.</p>
+    </section>
+
+    <div class="agents g"><span class="n">→</span><h2>Gli agenti del progetto</h2><p>Un native engineer per l'app, un finance reviewer che controlla i calcoli di affitti, tasse e ROI. Io fisso le regole dei conti e approvo ogni modifica dopo aver provato l'app.</p></div>
+
+    <div class="g"><div class="nums"><div><b>4</b>giorni</div><div><b>247</b>commit</div><div><b>100+</b>test automatici<div><b>0</b>dati fuori dal Mac</div></div></div></div>
+
+    <a class="next" href="scrima2.html"><span class="n">04</span><b>Scrima</b><span class="t">Progetto successivo · Prototipo di app per telefono e branding</span></a>
+  </main>
+
+  <footer><span>Schermate di Leasey con il suo CSS, testi originali e dati di esempio.</span>
+    <ul><li><a class="u" href="https://www.linkedin.com/in/raffaelesposito99/">LinkedIn</a></li><li><a class="u" href="mailto:raffaele.sposito@outlook.com">Email</a></li></ul>
+  </footer>
+</div>
+<script>
+// Screens: LEASEY from leasey-screens.js (tools/leasey-demo/build_assets.py), the app rendered with demo data,
+// "today" 20/11/2026, before (0) and after (1) Giulia Ferri's late November rent is marked paid.
+const NAV={Dashboard:'dashboard',Incassi:'rents',Economia:'economy',Tasse:'taxes'};
+const WHY={
+  dashboard:['01','Prima quello che manca',"La Dashboard apre su quanto è entrato questo mese e su cosa c'è da fare. Una rata di novembre è in ritardo di 15 giorni, ed è subito visibile."],
+  rents:['02','La data, non solo la spunta',"Segnare una rata pagata chiede quando è arrivato il pagamento. Leasey propone la scadenza, ma la data vera può essere un'altra."],
+  paid:['02','Tutto cambia insieme',"Riepilogo, rate in ritardo, incassato del mese e Dashboard si aggiornano con un solo gesto."],
+  economy0:['03','Conta il giorno del pagamento',"In Economia un incasso cade nel mese in cui è arrivato. Senza la rata di Giulia, a novembre il Bilocale Navigli è in perdita: i costi ci sono, l'affitto no."],
+  economy1:['03','Conta il giorno del pagamento',"Pagata il 5 novembre, la rata entra nel netto di novembre: il Bilocale Navigli passa da −320 € a 631 €. Il netto segue il conto in banca."],
+  taxes:['04','Le tasse non aspettano il pagamento',"La stima si calcola sui canoni dovuti nell'anno, pagati o no. Segnare una rata pagata non la cambia, e Leasey lo scrive sotto la stima."],
+};
+const $=id=>document.getElementById(id), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// One state drives the window, the step bar, the decision text and the hint.
+let S;
+function reset(){S={view:'dashboard',paid:0,pay:null,note:null};render()}
+function render(){
+  document.querySelectorAll('.steps button').forEach(b=>b.dataset.go===S.view?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+  $('side').innerHTML=LEASEY.side;
+  $('side').querySelectorAll('.nav-item').forEach(b=>{
+    const v=NAV[b.textContent.trim()];b.classList.toggle('active',v===S.view);
+    v===S.view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
+    v?b.dataset.go=v:b.disabled=true;
+  });
+  const k=S.pay?S.view+'Pay':S.view+S.paid, box=$('screen');
+  box.innerHTML=LEASEY[k];
+  // Only what the demo plays is live: every other control is shown but off
+  box.querySelectorAll('button,select,input').forEach(c=>{
+    const t=c.textContent.trim();
+    if(t==='Registra incasso')c.dataset.go='rents';
+    else if(t==='Segna pagata'&&(c.closest('.todo')||c.closest('.row')?.textContent.includes('Giulia Ferri')))c.dataset.act='pay';
+    else if(t==='Conferma')c.dataset.act='confirm';
+    else if(t==='Annulla')c.dataset.act='cancel';
+    else if(c.type==='date')c.readOnly=true;
+    else c.disabled=true;
+  });
+  if(S.pay)box.querySelector('[data-act=confirm]').focus();
+  if(S.lit)box.querySelectorAll(S.lit).forEach(e=>e.classList.add('changed')),S.lit=null;
+  why();hint();
+}
+
+let shown='';
+function why(){
+  const k=S.note||(S.view==='economy'?'economy'+S.paid:S.view);
+  if(k===shown)return;
+  const first=!shown;shown=k;
+  const [n,h,p]=WHY[k], box=$('why');
+  box.classList.add('swap');
+  setTimeout(()=>{box.innerHTML=`<span class="n">${n} / 04</span><h2>${h}</h2><p>${p}</p>`;box.classList.remove('swap')},reduced||first?0:160);
+}
+function hint(){
+  $('hint').textContent=S.pay?'Conferma la data proposta.':
+    {dashboard:S.paid?'Il ritardo è sparito. Ora guarda Economia.':'Premi Segna pagata accanto a Giulia Ferri, o Registra incasso.',
+     rents:S.paid?'Ora guarda Economia: dove finisce questo incasso?':'Segna pagata la rata di Giulia Ferri.',
+     economy:S.paid?'Poi le Tasse: cambia qualcosa?':'Segna pagata la rata in ritardo, poi torna qui.',
+     taxes:S.paid?'La stima è la stessa di prima del pagamento.':'Segna pagata la rata in ritardo: la stima resta questa.'}[S.view];
+}
+
+// Delegated events: re-rendered markup needs no rebinding.
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.id==='reset')return reset();
+  if(t.dataset.go){S.view=t.dataset.go;S.pay=null;S.note=null;return render()}
+  const a=t.dataset.act;
+  if(a==='pay'){S.pay=true;S.note=null}
+  if(a==='cancel'){S.pay=null;S.note=null}
+  if(a==='confirm'){S.pay=null;S.paid=1;S.note='paid';S.lit=S.view==='rents'?'.card.summary':'.card.kpi:first-child'}
+  if(a)render();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.pay){S.pay=null;S.note=null;render()}});
+reset();
+</script>
+</body>
+</html>
