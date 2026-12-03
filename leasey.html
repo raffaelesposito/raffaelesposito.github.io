@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leasey — Raffaele Sposito</title>
 <script src="progetto.js"></script>
-<script src="leasey-screens.en.js"></script>
+<script src="leasey-screens.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap">
@@ -90,53 +90,53 @@
 </head>
 <body>
 <div class="wrap">
-  <nav class="bar"><a class="me" href="index.en.html">Raffaele Sposito</a>
-    <ul><li><a class="u" href="index.en.html#progetti">Projects</a></li><li><a class="u" href="metodo.en.html">Method</a></li><li><a class="u" href="chi-sono.en.html">About</a></li><li><a class="u" href="leasey2.html" lang="it" hreflang="it">IT</a></li></ul>
+  <nav class="bar"><a class="me" href="index.html">Raffaele Sposito</a>
+    <ul><li><a class="u" href="index.html#progetti">Progetti</a></li><li><a class="u" href="metodo.html">Metodo</a></li><li><a class="u" href="chi-sono.html">Chi sono</a></li><li><a class="u" href="leasey.en.html" lang="en" hreflang="en">EN</a></li></ul>
   </nav>
 
   <header class="hero g">
-    <p class="role" data-enter><a class="u" href="index.en.html#progetti">Projects</a> / 03</p>
+    <p class="role" data-enter><a class="u" href="index.html#progetti">Progetti</a> / 03</p>
     <h1 data-enter="2">Leasey</h1>
-    <p class="intro" data-enter="3">A Mac app for people who rent out a few flats: contracts, rents, costs and taxes, readable at a glance.</p>
-    <p class="meta" data-enter="3">Personal Mac app · Finished, not released · 2026</p>
+    <p class="intro" data-enter="3">Un'app per Mac per chi affitta qualche appartamento: contratti, affitti, costi e tasse, leggibili a colpo d'occhio.</p>
+    <p class="meta" data-enter="3">App personale per Mac · Finita, non pubblicata · 2026</p>
   </header>
 
   <main>
-    <section class="g" aria-label="Try Leasey">
+    <section class="g" aria-label="Prova Leasey">
       <ol class="steps">
         <li><button type="button" data-go="dashboard"><b>1</b>Dashboard</button></li>
-        <li><button type="button" data-go="rents"><b>2</b>Payments</button></li>
-        <li><button type="button" data-go="economy"><b>3</b>Finances</button></li>
-        <li><button type="button" data-go="taxes"><b>4</b>Taxes</button></li>
+        <li><button type="button" data-go="rents"><b>2</b>Incassi</button></li>
+        <li><button type="button" data-go="economy"><b>3</b>Economia</button></li>
+        <li><button type="button" data-go="taxes"><b>4</b>Tasse</button></li>
       </ol>
       <div class="why g" id="why" aria-live="polite"></div>
       <div class="win" id="win"><div class="app"><aside class="side" id="side"></aside><main id="screen"></main></div></div>
-      <p class="hint"><span id="hint"></span><button type="button" id="reset">Start over</button></p>
-      <p class="mnote">On a phone the demo is reduced. On a computer you also see the payments chart, all the indicators and the filters.</p>
+      <p class="hint"><span id="hint"></span><button type="button" id="reset">Ricomincia</button></p>
+      <p class="mnote">Su telefono la demo è ridotta. Da computer vedi anche il grafico degli incassi, tutti gli indicatori e i filtri.</p>
     </section>
 
-    <div class="agents g"><span class="n">→</span><h2>The project's agents</h2><p>A native engineer for the app and a finance reviewer who checks the rent, tax and ROI calculations. I set the rules for the numbers and approve every change after trying the app.</p></div>
+    <div class="agents g"><span class="n">→</span><h2>Gli agenti del progetto</h2><p>Un native engineer per l'app, un finance reviewer che controlla i calcoli di affitti, tasse e ROI. Io fisso le regole dei conti e approvo ogni modifica dopo aver provato l'app.</p></div>
 
-    <div class="g"><div class="nums"><div><b>4</b>days</div><div><b>247</b>commits</div><div><b>100+</b>automated tests<div><b>0</b>data leaving the Mac</div></div></div></div>
+    <div class="g"><div class="nums"><div><b>4</b>giorni</div><div><b>247</b>commit</div><div><b>100+</b>test automatici<div><b>0</b>dati fuori dal Mac</div></div></div></div>
 
-    <a class="next" href="scrima2.en.html"><span class="n">04</span><b>Scrima</b><span class="t">Next project · Phone app prototype and branding</span></a>
+    <a class="next" href="scrima.html"><span class="n">04</span><b>Scrima</b><span class="t">Progetto successivo · Prototipo di app per telefono e branding</span></a>
   </main>
 
-  <footer><span>Leasey screens with its own CSS, original text and sample data.</span>
+  <footer><span>Schermate di Leasey con il suo CSS, testi originali e dati di esempio.</span>
     <ul><li><a class="u" href="https://www.linkedin.com/in/raffaelesposito99/">LinkedIn</a></li><li><a class="u" href="mailto:raffaele.sposito@outlook.com">Email</a></li></ul>
   </footer>
 </div>
 <script>
 // Screens: LEASEY from leasey-screens.js (tools/leasey-demo/build_assets.py), the app rendered with demo data,
 // "today" 20/11/2026, before (0) and after (1) Giulia Ferri's late November rent is marked paid.
-const NAV={Dashboard:'dashboard',Payments:'rents',Finances:'economy',Taxes:'taxes'};
+const NAV={Dashboard:'dashboard',Incassi:'rents',Economia:'economy',Tasse:'taxes'};
 const WHY={
-  dashboard:['01','What is missing comes first',"The Dashboard opens on what came in this month and what is left to do. One November instalment is 15 days overdue, and it shows at once."],
-  rents:['02','The date, not just the tick',"Marking an instalment as paid asks when the payment arrived. Leasey suggests the due date, but the real date can be another."],
-  paid:['02','Everything changes together',"Summary, overdue instalments, the month's total and the Dashboard update in one go."],
-  economy0:['03','The payment day counts',"In Finances a payment falls in the month it arrived. Without Giulia's instalment, the Navigli flat runs at a loss in November: the costs are there, the rent is not."],
-  economy1:['03','The payment day counts',"Paid on 5 November, the instalment enters November's net: the Navigli flat goes from −€320 to €631. The net follows the bank account."],
-  taxes:['04','Tax does not wait for payment',"The estimate is worked out on the rent due in the year, paid or not. Marking an instalment as paid does not change it, and Leasey says so under the estimate."],
+  dashboard:['01','Prima quello che manca',"La Dashboard apre su quanto è entrato questo mese e su cosa c'è da fare. Una rata di novembre è in ritardo di 15 giorni, ed è subito visibile."],
+  rents:['02','La data, non solo la spunta',"Segnare una rata pagata chiede quando è arrivato il pagamento. Leasey propone la scadenza, ma la data vera può essere un'altra."],
+  paid:['02','Tutto cambia insieme',"Riepilogo, rate in ritardo, incassato del mese e Dashboard si aggiornano con un solo gesto."],
+  economy0:['03','Conta il giorno del pagamento',"In Economia un incasso cade nel mese in cui è arrivato. Senza la rata di Giulia, a novembre il Bilocale Navigli è in perdita: i costi ci sono, l'affitto no."],
+  economy1:['03','Conta il giorno del pagamento',"Pagata il 5 novembre, la rata entra nel netto di novembre: il Bilocale Navigli passa da −320 € a 631 €. Il netto segue il conto in banca."],
+  taxes:['04','Le tasse non aspettano il pagamento',"La stima si calcola sui canoni dovuti nell'anno, pagati o no. Segnare una rata pagata non la cambia, e Leasey lo scrive sotto la stima."],
 };
 const $=id=>document.getElementById(id), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -156,10 +156,10 @@ function render(){
   // Only what the demo plays is live: every other control is shown but off
   box.querySelectorAll('button,select,input').forEach(c=>{
     const t=c.textContent.trim();
-    if(t==='Record payment')c.dataset.go='rents';
-    else if(t==='Mark as paid'&&(c.closest('.todo')||c.closest('.row')?.textContent.includes('Giulia Ferri')))c.dataset.act='pay';
-    else if(t==='Confirm')c.dataset.act='confirm';
-    else if(t==='Cancel')c.dataset.act='cancel';
+    if(t==='Registra incasso')c.dataset.go='rents';
+    else if(t==='Segna pagata'&&(c.closest('.todo')||c.closest('.row')?.textContent.includes('Giulia Ferri')))c.dataset.act='pay';
+    else if(t==='Conferma')c.dataset.act='confirm';
+    else if(t==='Annulla')c.dataset.act='cancel';
     else if(c.type==='date')c.readOnly=true;
     else c.disabled=true;
   });
@@ -178,11 +178,11 @@ function why(){
   setTimeout(()=>{box.innerHTML=`<span class="n">${n} / 04</span><h2>${h}</h2><p>${p}</p>`;box.classList.remove('swap')},reduced||first?0:160);
 }
 function hint(){
-  $('hint').textContent=S.pay?'Confirm the suggested date.':
-    {dashboard:S.paid?'The overdue instalment is gone. Now look at Finances.':'Press Mark as paid next to Giulia Ferri, or Record payment.',
-     rents:S.paid?'Now look at Finances: where does this payment land?':'Mark Giulia Ferri\'s instalment as paid.',
-     economy:S.paid?'Then Taxes: does anything change?':'Mark the overdue instalment as paid, then come back here.',
-     taxes:S.paid?'The estimate is the same as before the payment.':'Mark the overdue instalment as paid: the estimate stays the same.'}[S.view];
+  $('hint').textContent=S.pay?'Conferma la data proposta.':
+    {dashboard:S.paid?'Il ritardo è sparito. Ora guarda Economia.':'Premi Segna pagata accanto a Giulia Ferri, o Registra incasso.',
+     rents:S.paid?'Ora guarda Economia: dove finisce questo incasso?':'Segna pagata la rata di Giulia Ferri.',
+     economy:S.paid?'Poi le Tasse: cambia qualcosa?':'Segna pagata la rata in ritardo, poi torna qui.',
+     taxes:S.paid?'La stima è la stessa di prima del pagamento.':'Segna pagata la rata in ritardo: la stima resta questa.'}[S.view];
 }
 
 // Delegated events: re-rendered markup needs no rebinding.

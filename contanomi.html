@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -70,42 +70,42 @@
 </head>
 <body>
 <div class="wrap">
-  <nav class="bar"><a class="me" href="index.en.html">Raffaele Sposito</a>
-    <ul><li><a class="u" href="index.en.html#progetti">Projects</a></li><li><a class="u" href="metodo.en.html">Method</a></li><li><a class="u" href="chi-sono.en.html">About</a></li><li><a class="u" href="contanomi2.html" lang="it" hreflang="it">IT</a></li></ul>
+  <nav class="bar"><a class="me" href="index.html">Raffaele Sposito</a>
+    <ul><li><a class="u" href="index.html#progetti">Progetti</a></li><li><a class="u" href="metodo.html">Metodo</a></li><li><a class="u" href="chi-sono.html">Chi sono</a></li><li><a class="u" href="contanomi.en.html" lang="en" hreflang="en">EN</a></li></ul>
   </nav>
 
   <header class="hero g">
-    <p class="role" data-enter><a class="u" href="index.en.html#progetti">Projects</a> / 01</p>
+    <p class="role" data-enter><a class="u" href="index.html#progetti">Progetti</a> / 01</p>
     <h1 data-enter="2">Contanomi</h1>
-    <p class="intro" data-enter="3">A party game for your phone: whoever writes the least common name in Italy wins, going by ISTAT data.</p>
-    <p class="meta" data-enter="3">Web app · Online · 2026 · <a class="u" href="https://contanomi.vercel.app">Play at contanomi.vercel.app ↗</a></p>
+    <p class="intro" data-enter="3">Un party game da giocare col telefono: vince chi scrive il nome meno diffuso in Italia, secondo i dati ISTAT.</p>
+    <p class="meta" data-enter="3">Web app · Online · 2026 · <a class="u" href="https://contanomi.vercel.app">Gioca su contanomi.vercel.app ↗</a></p>
   </header>
 
   <main>
-    <section class="g" aria-label="Try a round of Contanomi">
+    <section class="g" aria-label="Prova un round di Contanomi">
       <ol class="steps">
-        <li><button type="button" data-go="lobby"><b>1</b>Room</button></li>
+        <li><button type="button" data-go="lobby"><b>1</b>Stanza</button></li>
         <li><button type="button" data-go="round"><b>2</b>Round</button></li>
-        <li><button type="button" data-go="results"><b>3</b>Results</button></li>
-        <li><button type="button" data-go="final"><b>4</b>Ranking</button></li>
+        <li><button type="button" data-go="results"><b>3</b>Risultati</button></li>
+        <li><button type="button" data-go="final"><b>4</b>Classifica</button></li>
       </ol>
       <div class="why g" id="why" aria-live="polite"></div>
       <div class="cn" id="cn"><svg class="bg32" id="bg" aria-hidden="true"></svg><main class="screen" id="screen"></main></div>
       <div class="side">
         <p class="hint" id="hint"></p>
-        <button type="button" id="reset">Start over</button>
-        <p class="src">Real numbers: people born in Italy from 1999 to 2025, from the ISTAT names archive. Not affiliated with ISTAT.</p>
+        <button type="button" id="reset">Ricomincia</button>
+        <p class="src">Numeri veri: nati in Italia dal 1999 al 2025, dall'archivio dei nomi ISTAT. Progetto non affiliato all'ISTAT.</p>
       </div>
     </section>
 
-    <div class="agents g"><span class="n">→</span><h2>The project's agents</h2><p>A backend engineer for scores and data, a designer for pixel art and animation. I decide the game rules and the tone of the texts, and approve every version after playing it with friends.</p></div>
+    <div class="agents g"><span class="n">→</span><h2>Gli agenti del progetto</h2><p>Un backend engineer per punteggi e dati, un designer per pixel art e animazioni. Io decido le regole del gioco e il tono dei testi, e approvo ogni versione dopo averla giocata con gli amici.</p></div>
 
-    <div class="g"><div class="nums"><div><b>1</b>day</div><div><b>107</b>commits</div><div><b>4</b>game modes</div><div><b>27</b>years of names, 1999–2025</div></div></div>
+    <div class="g"><div class="nums"><div><b>1</b>giorno</div><div><b>107</b>commit</div><div><b>4</b>modalità di gioco</div><div><b>27</b>anni di nomi, 1999–2025</div></div></div>
 
-    <a class="next" href="polisher2.en.html"><span class="n">02</span><b>Polisher</b><span class="t">Next project · Personal Mac app</span></a>
+    <a class="next" href="polisher.html"><span class="n">02</span><b>Polisher</b><span class="t">Progetto successivo · App personale per Mac</span></a>
   </main>
 
-  <footer><span>Contanomi screens, with its own CSS and sprites. Personal project, not affiliated with ISTAT.</span>
+  <footer><span>Schermate di Contanomi con il suo CSS e i suoi sprite. Progetto personale, non affiliato all'ISTAT.</span>
     <ul><li><a class="u" href="https://www.linkedin.com/in/raffaelesposito99/">LinkedIn</a></li><li><a class="u" href="mailto:raffaele.sposito@outlook.com">Email</a></li></ul>
   </footer>
 </div>
@@ -120,12 +120,11 @@ const LETTER='B', CODE='KQGR2F';
 // One round only: the ranking is this round's points.
 const BEFORE={me:0,giulia:0,marco:0};
 const BOTS={giulia:['BEATRICE','f'],marco:['BRUNO','m']};
-const GENDER={m:'Male',f:'Female'};
+const GENDER={m:'Maschio',f:'Femmina'};
 const MEDALS=['gold','silver','bronze'];
 const $=id=>document.getElementById(id), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait=ms=>new Promise(r=>setTimeout(r,reduced?0:ms));
-const noun=(g,n)=>(g==='f'?'girl':'boy')+(n===1?'':'s');
-const fmt=n=>n.toLocaleString('en-GB');
+const fmt=n=>n.toLocaleString('it-IT');
 
 function sprite(d,px=3,label){
   let r='';
@@ -161,10 +160,10 @@ function scoreRound(players,entries,rule={}){
   const scores=new Map(), valid=[];
   for(const userId of players){
     const e=byUser.get(userId), zero=(reason,total=0)=>scores.set(userId,{userId,total,points:0,reason});
-    if(!e)zero('no answer');
-    else if(rule.letter&&!e.name.startsWith(rule.letter))zero('wrong letter');
-    else if(!e.found||e.total<=0)zero('name not found');
-    else if(same.get(`${e.name}|${e.gender}`)>1)zero('duplicate',e.total);
+    if(!e)zero('nessuna risposta');
+    else if(rule.letter&&!e.name.startsWith(rule.letter))zero('lettera sbagliata');
+    else if(!e.found||e.total<=0)zero('nome non trovato');
+    else if(same.get(`${e.name}|${e.gender}`)>1)zero('duplicato',e.total);
     else valid.push({userId,total:e.total});
   }
   valid.sort((a,b)=>a.total-b.total);
@@ -176,8 +175,8 @@ console.assert(scoreRound(['a','b','c'],[{userId:'a',name:'BRUNO',gender:'m',fou
 // One state drives the phone, the step bar, the decision text and the hint.
 let S;
 function reset(){S={view:'lobby',avatar:0,pick:null,gender:null,sent:false,counting:false,note:null,learned:S?.learned||false,busy:false};render(true)}
-const players=()=>[{id:'me',nickname:'Guest',avatar:S.avatar},{id:'giulia',nickname:'Giulia',avatar:15},{id:'marco',nickname:'Marco',avatar:13}];
-const nick=id=>id==='me'?'You':players().find(p=>p.id===id).nickname;
+const players=()=>[{id:'me',nickname:'Ospite',avatar:S.avatar},{id:'giulia',nickname:'Giulia',avatar:15},{id:'marco',nickname:'Marco',avatar:13}];
+const nick=id=>id==='me'?'Tu':players().find(p=>p.id===id).nickname;
 function entries(){
   const e=Object.entries(BOTS).map(([userId,[name,gender]])=>({userId,name,gender,found:true,total:ISTAT[name][gender]}));
   if(S.sent){const name=IDEAS[S.pick].toUpperCase(),total=ISTAT[name][S.gender];e.unshift({userId:'me',name,gender:S.gender,found:total>0,total})}
@@ -196,88 +195,86 @@ function render(fresh){
   why();hint();
 }
 
-// Avatar titles come in Italian from contanomi-sprites.js.
-const AV_EN={"L'Unicorno": "The Unicorn", "Il Fantasma": "The Ghost", "Il Dinosauro": "The Dinosaur", "Il Pagliaccio": "The Clown", "Il Punk": "The Punk", "La Principessa": "The Princess", "Il Pirata": "The Pirate", "Il Gatto": "The Cat", "Il Robot": "The Robot", "Il Calciatore": "The Footballer", "Il Mago": "The Wizard", "La DJ": "The DJ", "L'Astronauta": "The Astronaut", "Il Vampiro": "The Vampire", "Il Cowboy": "The Cowboy", "La Vichinga": "The Viking", "L'Alieno": "The Alien", "Il Panda": "The Panda"};
 const win=(title,tab,cls,body)=>`<section class="win-wrap">${title?`<h2 class="win-tab win-tab--${tab}">${title}</h2>`:''}<div class="win ${cls}">${body}</div></section>`;
 const dialog=(text,mood='calm',more=true)=>`<div class="win-wrap"><div class="win dialog"><div class="dialog-who"><div class="dialog-portrait">${sprite(PUPO[mood],3)}</div><span class="dialog-name">PUPO</span></div><p class="dialog-text" aria-live="polite">${text}</p>${more?'<span class="dialog-more" aria-hidden="true"></span>':''}</div></div>`;
-const tile=(p,{me,host,done=true}={})=>`<div class="ptile${me?' ptile--me':''}${done?'':' ptile--wait'}">${host?'<span class="crown" role="img" aria-label="host"></span>':''}${sprite(AVATARS[p.avatar],3,`${p.nickname}'s avatar: ${AV_EN[AVATARS[p.avatar].title]}`)}</div>`;
+const tile=(p,{me,host,done=true}={})=>`<div class="ptile${me?' ptile--me':''}${done?'':' ptile--wait'}">${host?'<span class="crown" role="img" aria-label="host"></span>':''}${sprite(AVATARS[p.avatar],3,`avatar di ${p.nickname}: ${AVATARS[p.avatar].title}`)}</div>`;
 const hl=t=>`<strong class="hl">${t}</strong>`;
 
 function lobby(){
   const [me,...others]=players();
-  return win('PLAYERS (3)','gold','',`<ul class="pgrid"><li class="pcell pcell--me"><div class="pick">
-    <button type="button" class="pick-arrow" data-k="prev" data-avatar="-1" aria-label="Previous free avatar"><span class="tri tri--left" aria-hidden="true"></span></button>
+  return win('GIOCATORI (3)','gold','',`<ul class="pgrid"><li class="pcell pcell--me"><div class="pick">
+    <button type="button" class="pick-arrow" data-k="prev" data-avatar="-1" aria-label="Avatar precedente libero"><span class="tri tri--left" aria-hidden="true"></span></button>
     ${tile(me,{me:true,host:true})}
-    <button type="button" class="pick-arrow" data-k="next" data-avatar="1" aria-label="Next free avatar"><span class="tri tri--right" aria-hidden="true"></span></button></div>
-    <span class="pname">${me.nickname} <span class="muted">(you)</span></span></li>
+    <button type="button" class="pick-arrow" data-k="next" data-avatar="1" aria-label="Avatar successivo libero"><span class="tri tri--right" aria-hidden="true"></span></button></div>
+    <span class="pname">${me.nickname} <span class="muted">(tu)</span></span></li>
     ${others.map(p=>`<li class="pcell">${tile(p)}<span class="pname">${p.nickname}</span></li>`).join('')}
     </ul>`)+
-  win('ROOM CODE','mint','code-win',`<button type="button" class="code-btn" data-k="code" data-note="invite" aria-label="Copy code ${CODE}">${CODE}</button><button type="button" class="btn-on invite-btn" data-k="invite" data-note="invite">INVITE</button>`)+
-  win('RULES','pink','cn-rules',`<div class="rule"><span class="rule-label" id="mode-label">Mode</span><div role="group" aria-labelledby="mode-label" class="cn-seg">
-    ${['Classic','Letter','Year','Guess','Mixed'].map(m=>`<button type="button" class="${m==='Letter'?'btn-on':'btn-off'}" aria-pressed="${m==='Letter'}" data-k="mode-${m}" data-note="modes">${m}</button>`).join('')}</div></div>
-    <div class="steppers">${[['Round','1'],['Timer','OFF']].map(([l,v])=>`<div class="rule"><span class="rule-label">${l}</span><div class="stepper"><button type="button" disabled aria-label="Less">&minus;</button><span>${v}</span><button type="button" disabled aria-label="More">+</button></div></div>`).join('')}</div>`)+
-  dialog(`There are ${hl('3')} of us! Pick the rules, then hit START.`,'calm',false)+
-  `<div class="lobby-foot"><button class="btn-main" type="button" data-k="start" data-go="round">START!</button></div>`;
+  win('CODICE STANZA','mint','code-win',`<button type="button" class="code-btn" data-k="code" data-note="invite" aria-label="Copia il codice ${CODE}">${CODE}</button><button type="button" class="btn-on invite-btn" data-k="invite" data-note="invite">INVITA</button>`)+
+  win('REGOLE','pink','cn-rules',`<div class="rule"><span class="rule-label" id="mode-label">Modalità</span><div role="group" aria-labelledby="mode-label" class="cn-seg">
+    ${['Classica','Lettera','Anno','Indovina','Mista'].map(m=>`<button type="button" class="${m==='Lettera'?'btn-on':'btn-off'}" aria-pressed="${m==='Lettera'}" data-k="mode-${m}" data-note="modes">${m}</button>`).join('')}</div></div>
+    <div class="steppers">${[['Round','1'],['Timer','NO']].map(([l,v])=>`<div class="rule"><span class="rule-label">${l}</span><div class="stepper"><button type="button" disabled aria-label="Meno">&minus;</button><span>${v}</span><button type="button" disabled aria-label="Più">+</button></div></div>`).join('')}</div>`)+
+  dialog(`Siamo in ${hl('3')}! Scegli le regole: quando premi INIZIA, si parte.`,'calm',false)+
+  `<div class="lobby-foot"><button class="btn-main" type="button" data-k="start" data-go="round">INIZIA!</button></div>`;
 }
 
 function roundView(){
   const name=S.pick===null?'':IDEAS[S.pick], ok=S.pick!==null&&!!S.gender, all=players();
-  const line=S.counting?'Counting the babies… one sec!':S.sent?`${hl(name.toUpperCase())}? Nice one! Let's hope nobody thought of it…`:`Give me a name with ${hl(LETTER)}… but one that <em class="pink">nobody</em> has!`;
+  const line=S.counting?'Conto i bimbi… un attimo!':S.sent?`${hl(name.toUpperCase())}? Che classe! Speriamo che nessuno ci abbia pensato…`:`Dammi un nome con la ${hl(LETTER)}… ma uno che non ha <em class="pink">nessuno</em>!`;
   const mood=S.counting?'wow':S.sent?'happy':'calm';
-  return `<header class="win-wrap"><div class="win hud"><div class="hud-top"><span class="hud-round">ROUND 1<span>/1</span></span><span class="chip win-tab--mint">LETTER</span></div></div></header>
-  <div class="round-scene">${sprite(PUPO[mood],5,'PUPO, the mascot')}<span class="scene-bubble" aria-hidden="true">${S.sent?'♥':'!?'}</span><div class="tile" role="img" aria-label="Letter ${LETTER}">${LETTER}</div></div>
+  return `<header class="win-wrap"><div class="win hud"><div class="hud-top"><span class="hud-round">ROUND 1<span>/1</span></span><span class="chip win-tab--mint">LETTERA</span></div></div></header>
+  <div class="round-scene">${sprite(PUPO[mood],5,'PUPO, la mascotte')}<span class="scene-bubble" aria-hidden="true">${S.sent?'♥':'!?'}</span><div class="tile" role="img" aria-label="Lettera ${LETTER}">${LETTER}</div></div>
   ${dialog(line,mood)}
-  ${S.sent?`<section class="win-wrap" role="status"><div class="win win--ok sent">${sprite(ICONS.checkOk,7)}<div class="sent-text"><span class="sent-label">SENT!</span><span class="sent-name">${name.toUpperCase()}</span><span class="sent-sub">${GENDER[S.gender]} · waiting for the others</span></div></div></section>`:
-  `<form class="win-wrap" id="form"><label class="win-tab win-tab--pink" for="name">YOUR ANSWER</label><div class="win">
+  ${S.sent?`<section class="win-wrap" role="status"><div class="win win--ok sent">${sprite(ICONS.checkOk,7)}<div class="sent-text"><span class="sent-label">INVIATO!</span><span class="sent-name">${name.toUpperCase()}</span><span class="sent-sub">${GENDER[S.gender]} · aspettiamo gli altri</span></div></div></section>`:
+  `<form class="win-wrap" id="form"><label class="win-tab win-tab--pink" for="name">LA TUA RISPOSTA</label><div class="win">
     <div class="field"><input id="name" value="${name}" readonly placeholder="${LETTER}…" autocomplete="off"></div>
-    <div class="ideas"><span class="rule-label" id="ideas-label">For the demo, pick one of these</span><div class="cn-seg" role="group" aria-labelledby="ideas-label">
+    <div class="ideas"><span class="rule-label" id="ideas-label">Per la prova, scegli tra questi</span><div class="cn-seg" role="group" aria-labelledby="ideas-label">
       ${IDEAS.map((n,i)=>`<button type="button" class="${S.pick===i?'btn-on':'btn-off'}" aria-pressed="${S.pick===i}" data-k="idea-${i}" data-idea="${i}">${n}</button>`).join('')}</div></div>
-    <div class="cn-seg cn-seg--2" role="group" aria-label="Gender">${['m','f'].map(g=>`<button type="button" class="${S.gender===g?'btn-on':'btn-off'}" aria-pressed="${S.gender===g}" data-k="g-${g}" data-gender="${g}">${GENDER[g]}</button>`).join('')}</div>
-    <button class="btn-main" type="submit" data-k="send" ${ok?'':'disabled'}>SEND</button>
-    ${ok?'':`<p class="btn-hint">${S.pick===null?'TYPE A NAME':'PICK MALE OR FEMALE'}</p>`}
+    <div class="cn-seg cn-seg--2" role="group" aria-label="Genere">${['m','f'].map(g=>`<button type="button" class="${S.gender===g?'btn-on':'btn-off'}" aria-pressed="${S.gender===g}" data-k="g-${g}" data-gender="${g}">${GENDER[g]}</button>`).join('')}</div>
+    <button class="btn-main" type="submit" data-k="send" ${ok?'':'disabled'}>INVIA</button>
+    ${ok?'':`<p class="btn-hint">${S.pick===null?'SCRIVI UN NOME':'SCEGLI MASCHIO O FEMMINA'}</p>`}
   </div></form>`}`;
 }
 
-const face=(id,px=2,crown=false)=>{const p=players().find(x=>x.id===id);return `<div class="face${crown?' face--crown':''}">${crown?'<span class="crown" role="img" aria-label="winner"></span>':''}${sprite(AVATARS[p.avatar],px,`${p.nickname}'s avatar: ${AV_EN[AVATARS[p.avatar].title]}`)}</div>`};
+const face=(id,px=2,crown=false)=>{const p=players().find(x=>x.id===id);return `<div class="face${crown?' face--crown':''}">${crown?'<span class="crown" role="img" aria-label="vincitore"></span>':''}${sprite(AVATARS[p.avatar],px,`avatar di ${p.nickname}`)}</div>`};
 function results(){
   const subs=round().map(s=>({...s,...entries().find(e=>e.userId===s.userId)}));
   const sorted=[...subs].sort((a,b)=>b.points-a.points), pts=sorted.map(s=>s.points), best=sorted.find(s=>s.name&&!s.reason&&s.total>0);
-  return `<div class="results-head"><span class="results-sub">ROUND 1/1 · LETTER ${LETTER}</span><div class="banner-wrap"><h1 class="banner">RESULTS</h1></div></div>
-  ${dialog(best?`${hl(best.name)}: only ${fmt(best.total)} ${noun(best.gender,best.total)} born in Italy from 1999 to 2025. Love how it sounds!`:'No valid name this round… too bad!','happy')}
+  return `<div class="results-head"><span class="results-sub">ROUND 1/1 · LETTERA ${LETTER}</span><div class="banner-wrap"><h1 class="banner">RISULTATI</h1></div></div>
+  ${dialog(best?`${hl(best.name)}: solo ${fmt(best.total)} nati in Italia dal 1999 al 2025. Mi piace come suona!`:'Nessun nome valido questo round… peccato!','happy')}
   <ol class="result-rows">${sorted.map((s,i)=>{const rank=rankOf(pts[i],pts),gold=rank===1&&pts[i]>0,struck=!!s.name&&!!s.reason;
-    const detail=s.name&&!s.reason?`${fmt(s.total)} ${noun(s.gender,s.total)}`:null;
-    return `<li class="win-wrap" style="--i:${i};--n:${sorted.length}"><div class="win row${gold?' win--gold':''}"><span class="medal${rank<=3?` medal--${MEDALS[rank-1]}`:''}" aria-label="Rank ${rank}">${rank}</span>${face(s.userId)}
+    const detail=s.name&&!s.reason?`${fmt(s.total)} ${s.gender==='f'?'nate':'nati'}`:null;
+    return `<li class="win-wrap" style="--i:${i};--n:${sorted.length}"><div class="win row${gold?' win--gold':''}"><span class="medal${rank<=3?` medal--${MEDALS[rank-1]}`:''}" aria-label="${rank}° posto">${rank}</span>${face(s.userId)}
     <div class="row-text"><span class="row-name${struck?' row-name--struck':''}">${s.name}</span><span class="row-detail">${nick(s.userId)}${detail?` · ${detail}`:''}${s.reason?` · <span class="reason">${s.reason}</span>`:''}</span></div>
     <span class="row-pts${pts[i]?'':' row-pts--zero'}">${pts[i]?'+'+pts[i]:'0'}</span></div></li>`}).join('')}</ol>
-  <div class="lobby-foot"><button class="btn-main" type="button" data-k="ranking" data-go="final">RANKING!</button></div>`;
+  <div class="lobby-foot"><button class="btn-main" type="button" data-k="ranking" data-go="final">CLASSIFICA!</button></div>`;
 }
 
 const BURST=['....Y....','.Y..Y..Y.','..Y...Y..','....W....','YY.WWW.YY','....W....','..Y...Y..','.Y..Y..Y.','....Y....'];
 const BURSTS=[['left:24px;top:120px',4,'#ff9fbf'],['right:22px;top:96px',3,'#7ff0c8'],['right:54px;top:220px',2,'#ffd86b'],['left:70px;top:250px',2,'#9fb8ff']];
 function final(){
-  const sc=totals(), pts=sc.map(([,n])=>n), HEIGHTS=[136,96,70], label=id=>id==='me'?'You':nick(id);
+  const sc=totals(), pts=sc.map(([,n])=>n), HEIGHTS=[136,96,70], label=id=>id==='me'?'Ospite (tu)':nick(id);
   const r=round().map(s=>({...s,...entries().find(e=>e.userId===s.userId)})).filter(s=>s.name&&!s.reason&&s.total>0);
   // The award looks at this round only (the app looks at the whole game): the visitor sees just this one.
   const rarest=r.sort((a,b)=>a.total-b.total)[0];
   return `<div class="fireworks" aria-hidden="true">${BURSTS.map(([pos,px,c])=>`<span style="${pos}">${sprite({rows:BURST,pal:{Y:c,W:'#ffffff'}},px)}</span>`).join('')}</div>
-  <div class="banner-wrap"><h1 class="banner">FINAL RANKING</h1></div>
-  <ol class="podium" aria-label="Podium">${[1,0,2].map(i=>{const [id,n]=sc[i],rank=rankOf(n,pts);
+  <div class="banner-wrap"><h1 class="banner">CLASSIFICA FINALE</h1></div>
+  <ol class="podium" aria-label="Podio">${[1,0,2].map(i=>{const [id,n]=sc[i],rank=rankOf(n,pts);
     return `<li class="podium-step" style="--d:${(3-Math.min(rank,3))*.5}s">${face(id,3,rank===1)}<span class="podium-name">${label(id)}</span><div class="podium-block medal--${MEDALS[Math.min(rank,3)-1]}" style="height:${HEIGHTS[Math.min(rank,3)-1]}px"><span class="podium-rank">${rank}</span><span class="podium-pts">${n} PT</span></div></li>`}).join('')}</ol>
-  ${dialog(`I've decided: my name is ${hl(rarest.name)}! Thanks, ${rarest.userId==='me'?'Guest':nick(rarest.userId)}.`,'happy')}
-  ${win('RAREST NAME','mint','award',`<span class="award-name">${rarest.name}</span><span class="muted">${label(rarest.userId)} · only ${fmt(rarest.total)} ${noun(rarest.gender,rarest.total)} from 1999 to 2025</span>`)}
-  <div class="lobby-foot"><button class="btn-main btn-main--long" type="button" data-k="lobby" data-go="lobby">BACK TO LOBBY</button><p class="btn-hint">EVERYONE BACK IN THE ROOM</p></div>`;
+  ${dialog(`Ho deciso: mi chiamerò ${hl(rarest.name)}! Grazie, ${rarest.userId==='me'?'Ospite':nick(rarest.userId)}.`,'happy')}
+  ${win('IL NOME PIÙ RARO','mint','award',`<span class="award-name">${rarest.name}</span><span class="muted">${label(rarest.userId)} · solo ${fmt(rarest.total)} ${rarest.gender==='f'?'nate':'nati'} dal 1999 al 2025</span>`)}
+  <div class="lobby-foot"><button class="btn-main btn-main--long" type="button" data-k="lobby" data-go="lobby">TORNA ALLA LOBBY</button><p class="btn-hint">TUTTI TORNANO NELLA STANZA</p></div>`;
 }
 
 const WHY={
-  lobby:['01','One room, one link',"Whoever creates the room sends the link. Friends join from their phones with a nickname: no account, no app."],
-  invite:['01','A code to say out loud',"Six characters, without I, L, O, 0 and 1, which get mixed up. Copy it, share it or read it out."],
-  modes:['01','One rule, four variants',"Classic, Letter, Year and Guess: always the rarest name, with a different constraint. Here we play Letter."],
-  round:['02','One answer, hidden',"Just one name. Nobody sees the others' answers until everyone has answered."],
-  results:['03','The rarest wins',"The valid name with the fewest births from 1999 to 2025 scores the most. The numbers are ISTAT's."],
-  duplicate:['03','A double scores zero',"If two players write the same name, neither scores. The game is thinking what the others don't."],
-  'name not found':['03','Empty means zero',"ISTAT has no data for made-up names or for those under its privacy threshold. They can't be told apart, so they score zero."],
-  'wrong letter':['03','The round\'s rule',"The round asks for B: a name with another initial scores zero, even if it is extremely rare."],
-  final:['04','The server keeps score',"ISTAT data and scores go through the server, not the phone: nobody can cheat. Names already searched stay in cache."],
+  lobby:['01','Una stanza, un link',"Chi crea la stanza manda il link. Gli amici entrano dal telefono con un nickname: niente account, niente app."],
+  invite:['01','Un codice da dire ad alta voce',"Sei caratteri, senza I, L, O, 0 e 1 che si confondono. Si copia, si condivide o si detta a voce."],
+  modes:['01','Una regola, quattro varianti',"Classica, Lettera, Anno e Indovina: sempre il nome più raro, con un vincolo diverso. Qui si gioca Lettera."],
+  round:['02','Una risposta, nascosta',"Un nome e basta. Nessuno vede le risposte degli altri finché non hanno risposto tutti."],
+  results:['03','Vince il più raro',"Il nome valido con meno nati dal 1999 al 2025 prende più punti. I numeri sono quelli dell'ISTAT."],
+  duplicato:['03','Doppione, zero a tutti',"Se due giocatori scrivono lo stesso nome, nessuno dei due prende punti. Il gioco è pensare ciò che gli altri non pensano."],
+  'nome non trovato':['03','Vuoto vuol dire zero',"L'ISTAT non dà dati né per i nomi inventati né per quelli sotto la soglia di privacy. Non si distinguono, quindi valgono zero."],
+  'lettera sbagliata':['03','La regola del round',"Il round chiede la B: un nome con un'altra iniziale vale zero, anche se è rarissimo."],
+  final:['04','Il punteggio lo fa il server',"Dati ISTAT e punteggi passano dal server, non dal telefono: nessuno può barare. I nomi già cercati restano in cache."],
 };
 let shown='';
 function why(){
@@ -289,10 +286,10 @@ function why(){
   setTimeout(()=>{box.innerHTML=`<span class="n">${n} / 04</span><h2>${h}</h2><p>${p}</p>`;box.classList.remove('swap')},reduced||first?0:160);
 }
 function hint(){
-  const t={lobby:'Press START: just one round.',
-    round:S.sent?'Everyone has answered: the result is revealed.':S.pick===null?'Pick a name starting with B, then male or female.':!S.gender?'Now male or female.':'Press SEND.',
-    results:'Go to the ranking, or press Start over to try another name.',
-    final:'Go back to the lobby and try another name.'}[S.view];
+  const t={lobby:'Premi INIZIA: si gioca un round solo.',
+    round:S.sent?'Hanno risposto tutti: si rivela il risultato.':S.pick===null?'Scegli un nome con la B, poi maschio o femmina.':!S.gender?'Ora maschio o femmina.':'Premi INVIA.',
+    results:'Vai alla classifica, o premi Ricomincia per provare un altro nome.',
+    final:'Torna alla lobby e prova un altro nome.'}[S.view];
   const h=$('hint');h.textContent=t;h.classList.toggle('gone',S.learned&&S.view!=='final');
 }
 
