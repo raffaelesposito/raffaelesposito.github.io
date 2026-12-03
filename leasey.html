@@ -73,7 +73,8 @@
   .why{min-height:0}.why .n,.why h2,.why p{grid-column:1/-1}.why .n{padding-bottom:6px}.why h2{margin-bottom:6px}
   .win{height:640px}
   .win .kpis{grid-template-columns:1fr} /* only the first KPI is shown here: one column, no empty grey cell */
-  .win main{padding:0 16px 8px}.win .main-header{height:40px;margin-bottom:8px}
+  .win main{padding:16px 16px 8px}.win .main-header{height:auto;padding-bottom:0;margin-bottom:12px}.win .dashboard{gap:12px}.win main>.card{margin-bottom:12px}.win main>p.muted{margin-top:12px}
+  @media (max-width:380px){.win .card.summary{padding:16px}} /* 360px: Tasse rows wrap, this keeps the window free of inner scroll */
   /* mobile trims: filters (off in the demo anyway), the Incassi chart, all KPIs but the first; Economia keeps the property cards; Tasse drops the average rate */
   .win .toolbar,.win .dashboard>.card.chart,.win .lower .card.chart,.win .kpis>.kpi:not(:first-child),.win .prop-nums,
   .win .dashboard:has(.props)>.kpis,.win .prop.econ .units,

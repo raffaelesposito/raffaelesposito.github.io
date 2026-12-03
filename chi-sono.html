@@ -16,7 +16,7 @@
 .bio p+p{margin-top:16px}
 .rules h3{font-size:15px}
 .rules p{color:var(--soft)}
-/* Percorso as a timeline: one column per year 2018–2026, end years inclusive, bars show overlaps, current job in ink */
+/* Percorso as a timeline: one column per year 2018–2026, a bar runs from its start-year tick to its end-year tick, so a job that ends and the next that starts in the same year meet without overlapping, current job in ink */
 .tl,.axis{display:grid;grid-template-columns:repeat(9,1fr)}
 .tl{list-style:none;padding:20px 0 0;row-gap:16px;border-top:1px solid var(--line)}
 .tl li{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
@@ -64,9 +64,9 @@
 
     <section class="phase g"><span class="n">03</span><h2>Percorso</h2>
       <div class="body"><ol class="tl" aria-label="Percorso dal 2018 a oggi">
-        <li style="--c:1/5"><h3>Laurea in Media Studies · Università di Groningen</h3><p>2018 – 2021 · Comunicazione e transmedia storytelling</p><i></i></li>
-        <li style="--c:1/9"><h3>Content Developer · Customer Management IT</h3><p>2018 – 2025 · Rebranding, tone of voice e comunicazione</p><i></i></li>
-        <li style="--c:4/6"><h3>Copywriter · Freelance</h3><p>2021 – 2022 · Testi per agenzie e aziende</p><i></i></li>
+        <li style="--c:1/4"><h3>Laurea in Media Studies · Università di Groningen</h3><p>2018 – 2021 · Comunicazione e transmedia storytelling</p><i></i></li>
+        <li style="--c:1/8"><h3>Content Developer · Customer Management IT</h3><p>2018 – 2025 · Rebranding, tone of voice e comunicazione</p><i></i></li>
+        <li style="--c:4/5"><h3>Copywriter · Freelance</h3><p>2021 – 2022 · Testi per agenzie e aziende</p><i></i></li>
         <li class="now" style="--c:8/10"><h3>Custom Software Engineering Analyst · Accenture</h3><p>2025 – oggi · Prompt e chatbot su modelli linguistici</p><i></i></li>
       </ol>
       <div class="axis" aria-hidden="true"><span>2018</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div></div></section>
