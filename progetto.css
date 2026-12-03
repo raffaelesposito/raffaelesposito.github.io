@@ -99,6 +99,7 @@ footer ul{display:flex;gap:24px;list-style:none;padding:0;color:var(--soft)}
   .phase h2,.phase .body{grid-column:1/-1}
   .phase h2{padding:0 0 16px}
   .next .n{grid-column:1/-1}.next b,.next span.t{grid-column:1/-1}.next span.t{margin-top:8px}
-  .bar ul li:nth-child(n+3){display:none}
+  .bar ul{gap:14px}
+  @media (max-width:380px){.bar{font-size:13px}.bar ul{gap:10px}} /* 360px: name and all four links fit on one line */
 }
 @media (max-width:520px){.rules{grid-template-columns:1fr}.rules div:nth-child(2n){padding-left:0;border-left:0}.figs{gap:20px 14px}}
